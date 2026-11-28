@@ -592,7 +592,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 watch();
 
 const esc=s=>s.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
-const md=s=>s.replace(/\r/g,'').split('\n').filter(l=>/^\s*[-*] /.test(l)).slice(0,9).map(l=>'<li>'+esc(l.replace(/^\s*[-*] /,'')).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>')+'</li>').join('');
+const md=s=>s.replace(/\r/g,'').split('\n').filter(l=>/^\s*[-*] /.test(l)).map(l=>l.replace(/Settings, Mail and AI Agents/,'Settings and AI Agents')).slice(0,9).map(l=>'<li>'+esc(l.replace(/^\s*[-*] /,'')).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>')+'</li>').join('');
 const real=a=>/\.(exe|zip|msix)$/i.test(a.name);
 fetch(`https://api.github.com/repos/${repo}/releases?per_page=30`).then(r=>r.ok?r.json():Promise.reject()).then(rs=>{
   const n=rs.reduce((s,r)=>s+r.assets.filter(real).reduce((x,a)=>x+a.download_count,0),0);
