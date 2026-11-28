@@ -1,19 +1,20 @@
 {
-  "version": "1.2.0",
-  "released": "2026-11-21",
-  "download_url": "https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/download/v1.2.0/IslandSetup.exe",
-  "sha256": "74dae9eabd62c6171f2501f4d36efaea01ea171f209e3227244baf4979078b0b",
-  "size": 46436265,
-  "release_page": "https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/tag/v1.2.0",
+  "version": "1.3.0",
+  "released": "2026-11-28",
+  "download_url": "https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/download/v1.3.0/IslandSetup.exe",
+  "sha256": "522d9cb766b1b158797b798fc25167c7e5c015245f28b8d5ee01e1b2ae5042e9",
+  "size": 49658731,
+  "release_page": "https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/tag/v1.3.0",
   "min_windows": "10.0.17763",
   "release_notes": [
-    "Island is now called DeskHalo. Updating keeps all your settings, notes and history",
-    "Cursors: 14 original pointer packs, from Fluent to Arcane, Ronin, Inferno, Frost, Neon and 8-Bit Hero, with matching hand, text, resize and busy pointers at any size. One click puts your old pointers back",
-    "Screen Time: see every minute of your day by app and by hour, with idle time left out and everything kept on your PC",
-    "Ambient mode: 12 visualizer styles including Constellation, Punch, Messages, Studio, Depth, Lens, Code, Branches, Web and Lock screen, sharper 3D album art and a smoother look on low-resolution covers",
-    "Edge light: new speeds (slow to superfast and DJ) and shapes (notch and curved edges), with your own colours",
-    "Lyrics stay in sync after you pause, and no longer jump when you change style",
-    "Ask and Translate no longer get stuck retrying: Flash-Lite is the default, and DeskHalo switches models straight away when a free limit is hit",
-    "New icons in Settings, smoother scrolling in Screen Time, and lower CPU and memory use while idle"
+    "Notes: real notes like on your phone, with many notes, pins, colours, bold, headings, lists and checklists, and export to text, Markdown, HTML or PDF",
+    "YouTube Music and Apple Music now work just like Spotify, with sharp covers, controls, the visualizer and lyrics. Plain lyrics show when a song has no synced ones",
+    "Cursors: 10 new packs (Nano Suit, Comic Hero, Voxel, Tactical Ops, Magical Girl, Space Ranger, Viking, Phoenix, Crystal Knight and Mecha), 24 in total. You can now import Linux cursor themes too",
+    "Every keyboard shortcut can be changed, and PrtScn can open DeskHalo screenshots or go back to the Windows Snipping Tool with one click",
+    "Screenshots: pick PNG, JPG or WebP, quality, size and file names, and hide or delete shots right from DeskHalo",
+    "Notifications can be cleared one at a time, and apps in the alerts list show their real icons",
+    "Games: DeskHalo lets clicks pass straight through while you play, so it never grabs focus mid-match",
+    "Smoother page switching in the island, sharper covers from web players, and no more key hints over full-screen music",
+    "Settings, Mail and AI Agents windows now use Windows-style close buttons"
   ]
 }
