@@ -18,17 +18,21 @@
 <link rel="preload" as="image" href="media/hero.jpg">
 <style>
 :root{--bg:#050507;--ink:#f5f5f7;--dim:#a1a1aa;--faint:#63636e;--line:rgba(255,255,255,.08);--card:#0c0c10;--a:#8b5cf6;--b:#22d3ee;--c:#ec4899;--g:#34d399;--o:#fbbf24}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+header,section{overflow-x:clip}
+img,video,svg{-webkit-user-drag:none;-webkit-touch-callout:none}
+input{-webkit-user-select:text;user-select:text}
+@media print{body{display:none!important}}
 a{color:inherit;text-decoration:none}
 img,video{display:block;max-width:100%}
 code{font-family:"JetBrains Mono",monospace}
 .wrap{width:min(1200px,92vw);margin:auto}
 .grad{background:linear-gradient(95deg,#a78bfa,#f472b6 55%,#fb923c);-webkit-background-clip:text;background-clip:text;color:transparent}
-.glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(90px);opacity:.5}
+.glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(90px);opacity:.5;max-width:140vw}
 #bar{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;background:linear-gradient(90deg,var(--a),var(--c))}
-nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 14px;border-radius:999px;background:rgba(12,12,16,.72);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border:1px solid var(--line);transition:box-shadow .4s}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;max-width:calc(100vw - 20px);display:flex;align-items:center;gap:4px;padding:6px 6px 6px 14px;border-radius:999px;background:rgba(12,12,16,.72);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border:1px solid var(--line);transition:box-shadow .4s}
 nav.s{box-shadow:0 12px 40px rgba(0,0,0,.6)}
 .lg{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em;margin-right:12px;white-space:nowrap}
 .mark{width:26px;height:12px;border-radius:999px;background:#000;box-shadow:0 0 0 1.5px rgba(255,255,255,.25),0 0 14px rgba(236,72,153,.55),inset 0 0 0 1px rgba(236,72,153,.6)}
@@ -41,6 +45,14 @@ nav .ln a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 .btn.o{background:rgba(255,255,255,.06);border:1px solid var(--line)}
 .btn.o:hover{background:rgba(255,255,255,.1)}
 .btn.sm{padding:8px 16px;font-size:13.5px}
+.mb{display:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;place-items:center;margin-left:6px;flex:none}
+.mb i,.mb i::before,.mb i::after{display:block;width:15px;height:1.6px;background:currentColor;border-radius:2px;position:relative;transition:.3s}
+.mb i::before,.mb i::after{content:"";position:absolute;left:0}.mb i::before{top:-5px}.mb i::after{top:5px}
+nav.o .mb i{background:transparent}nav.o .mb i::before{top:0;transform:rotate(45deg)}nav.o .mb i::after{top:0;transform:rotate(-45deg)}
+#menu{position:fixed;top:70px;left:10px;right:10px;z-index:49;border-radius:22px;background:rgba(14,14,19,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:4px;opacity:0;transform:translateY(-10px) scale(.98);pointer-events:none;transition:.3s cubic-bezier(.16,1,.3,1);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#menu.on{opacity:1;transform:none;pointer-events:auto}
+#menu a{padding:13px 16px;border-radius:14px;color:var(--dim);font-size:15px;font-weight:500}
+#menu a:active,#menu a:hover{background:rgba(255,255,255,.06);color:var(--ink)}
 header{position:relative;padding:128px 0 40px;text-align:center;overflow:hidden}
 .tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);border:1px solid var(--line);background:rgba(255,255,255,.03);padding:5px 14px 5px 6px;border-radius:999px;margin-bottom:28px;transition:.3s}
 .tag:hover{border-color:rgba(255,255,255,.2)}
@@ -110,7 +122,7 @@ h2{font-size:clamp(36px,5.2vw,68px);line-height:1;letter-spacing:-.045em;font-we
 .card:hover::before{opacity:1}
 .card h3{font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
 .card p{color:var(--dim);font-size:14.5px}
-.curs{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:60px}
+.curs{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:60px}
 .cu{border-radius:18px;border:1px solid var(--line);background:var(--card);padding:18px 14px 14px;transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .3s,background .3s;text-align:left}
 .cu:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.2);background:#111116}
 .cu .ic{display:flex;gap:4px;align-items:center;height:52px}
@@ -161,6 +173,25 @@ h2{font-size:clamp(36px,5.2vw,68px);line-height:1;letter-spacing:-.045em;font-we
 .faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--dim);transition:transform .3s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq p{padding:0 24px 22px;color:var(--dim);font-size:15px}
+.gd{margin-top:40px}
+.gtabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.gtabs::-webkit-scrollbar{display:none}
+.gtabs button{flex:none;font:600 13.5px Inter;color:var(--dim);background:rgba(255,255,255,.03);border:1px solid var(--line);padding:9px 16px;border-radius:999px;cursor:pointer;transition:.2s}
+.gtabs button.on{color:#000;background:#fff;border-color:#fff}
+.gsr{display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);max-width:460px}
+.gsr input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font:15px Inter;-webkit-appearance:none;appearance:none}
+.gsr svg{flex:none;opacity:.5}
+.gcount{color:var(--faint);font-size:13px;margin-top:10px}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.gi{border-radius:18px;border:1px solid var(--line);background:var(--card);padding:22px 22px 20px;transition:border-color .3s,transform .4s cubic-bezier(.16,1,.3,1);animation:gin .45s cubic-bezier(.16,1,.3,1) both}
+.gi:hover{border-color:rgba(255,255,255,.16);transform:translateY(-3px)}
+.gi .t{display:flex;align-items:center;gap:10px}
+.gi em{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(236,72,153,.3));flex:none}
+.gi h3{font-size:16.5px;letter-spacing:-.015em;line-height:1.25}
+.gi p{color:var(--dim);font-size:14px;margin-top:9px;line-height:1.55}
+.gi small{display:inline-block;margin-top:12px;font-size:11.5px;color:#c4b5fd;border:1px solid rgba(196,181,253,.25);padding:2px 9px;border-radius:999px}
+@keyframes gin{from{opacity:0;transform:translateY(14px)}}
+.own{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;text-align:left}
 .final{text-align:center;padding:150px 0;overflow:hidden}
 .final h2{margin:auto;font-size:clamp(44px,8vw,110px)}
 footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint);font-size:13.5px}
@@ -168,8 +199,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a:hover{color:var(--ink)}
 #toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,40px);opacity:0;background:#16161b;border:1px solid var(--line);padding:10px 18px;border-radius:999px;font-size:13.5px;transition:.35s;z-index:70}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-@media (max-width:1000px){nav .ln{display:none}.xp{grid-template-columns:1fr}.list{flex-direction:row;overflow-x:auto;max-height:none;padding-bottom:8px}.list h4{display:none}.list button{white-space:nowrap}.view{position:static}.stats{grid-template-columns:1fr 1fr}.curs{grid-template-columns:repeat(4,1fr)}.split,.dl{grid-template-columns:1fr}.three{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}.split .stack .over{right:0}}
-@media (max-width:560px){.curs{grid-template-columns:repeat(2,1fr)}.four{grid-template-columns:1fr}section{padding:90px 0}.chips button{padding:6px 11px;font-size:12px}}
+@media (max-width:1000px){nav .ln{display:none}.mb{display:grid}.ggrid{grid-template-columns:1fr 1fr}.own{grid-template-columns:1fr}.desk{aspect-ratio:4/3}.xp{grid-template-columns:1fr}.list{flex-direction:row;overflow-x:auto;max-height:none;padding-bottom:8px}.list h4{display:none}.list button{white-space:nowrap}.view{position:static}.stats{grid-template-columns:1fr 1fr}.curs{grid-template-columns:repeat(4,1fr)}.split,.dl{grid-template-columns:1fr}.three{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}.split .stack .over{right:0}}
+@media (max-width:700px){.ggrid{grid-template-columns:1fr}.desk{aspect-ratio:5/4;border-radius:16px}.cap{min-height:0}.cap h3{font-size:21px}.monitor{padding:6px;border-radius:12px;transform:none}.monitor video,.monitor img{border-radius:7px}.screen{margin-top:36px}.stand{height:16px}.amb{aspect-ratio:4/3;border-radius:16px}.amb .nm{left:12px;bottom:12px;font-size:13px}.split .stack .over{position:relative;right:auto;bottom:auto;width:80%;margin:-18% 0 0 auto}.dl .main{padding:28px}.dl .main h3{font-size:28px}.rl{padding:20px}.kv{grid-template-columns:1fr;gap:2px}.kv span{margin-top:8px}.faq summary{padding:18px;font-size:15px}.faq p{padding:0 18px 18px;font-size:14.5px}.lead{font-size:16.5px}.stats div{padding:26px 12px}.card{padding:22px}.tabs button{padding:8px 13px;font-size:12.5px}.setv{margin-top:30px}}
+@media (max-width:560px){.curs{grid-template-columns:repeat(2,1fr);gap:10px}.cu{padding:14px 12px 12px}.cu .ic img{width:36px;height:36px}.cu .ic img+img{width:24px;height:24px}.four{grid-template-columns:1fr}section{padding:84px 0}.chips button{padding:6px 11px;font-size:12px}header{padding-top:110px}.meta{gap:8px 16px}.lg{margin-right:4px}.final{padding:110px 0}.try{flex-direction:column}}
+@media (max-width:360px){.btn.sm{padding:8px 12px}.lg{font-size:15px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -177,17 +210,19 @@ footer a:hover{color:var(--ink)}
 <div id="bar"></div>
 <nav id="nav">
   <a class="lg" href="#top"><span class="mark"></span>DeskHalo</a>
-  <div class="ln"><a href="#features">Features</a><a href="#ambient">Ambient</a><a href="#cursors">Cursors</a><a href="#time">Screen Time</a><a href="#new">What's new</a><a href="#faq">FAQ</a></div>
+  <div class="ln"><a href="#features">Tour</a><a href="#guide">All features</a><a href="#ambient">Ambient</a><a href="#cursors">Cursors</a><a href="#new">What's new</a><a href="#faq">FAQ</a></div>
   <a class="btn p sm" href="#download">Download</a>
+  <button class="mb" id="mb" aria-label="Menu"><i></i></button>
 </nav>
+<div id="menu"><a href="#features">Tour</a><a href="#guide">All features</a><a href="#ambient">Ambient</a><a href="#cursors">Cursors</a><a href="#time">Screen Time</a><a href="#settings">Settings</a><a href="#new">What's new</a><a href="#download">Download</a><a href="#faq">FAQ</a><a href="https://github.com/consoleisrealistic/dynamic-island-for-windows/issues" target="_blank" rel="noopener">Feedback</a></div>
 
 <header id="top">
   <div class="glow" style="width:700px;height:500px;left:50%;top:-260px;transform:translateX(-50%);background:#7c3aed;opacity:.35"></div>
   <div class="wrap" style="position:relative">
-    <a class="tag rv" href="#new"><b id="tagv">New</b><span id="tagt">Island is now DeskHalo</span></a>
+    <a class="tag rv" href="#new"><b id="tagv">New</b><span id="tagt">Notes, 24 cursor packs, YouTube Music</span></a>
     <h1 class="rv">The Dynamic Island,<br><span class="grad">made for Windows.</span></h1>
     <p class="sub rv">DeskHalo lives at the top of your screen. It shows what's playing with synced lyrics, answers questions, watches your coding agents, tracks your day and pops up only when something matters.</p>
-    <div class="cta rv"><a class="btn p" href="#download" id="cta1"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Download free</a><a class="btn o" href="#features">See every feature</a></div>
+    <div class="cta rv"><a class="btn p" href="#download" id="cta1"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Download free</a><a class="btn o" href="#guide">See every feature</a></div>
     <div class="meta rv"><span><i></i><b id="dlh">—</b>&nbsp;downloads</span><span>Windows 10 &amp; 11</span><span>No account</span><span>No telemetry</span></div>
   </div>
   <div class="screen rv" id="screen">
@@ -201,9 +236,9 @@ footer a:hover{color:var(--ink)}
 <div class="wrap" style="margin-top:60px">
   <div class="stats rv">
     <div><b class="grad" id="dlt">—</b><span>Downloads so far</span></div>
-    <div><b data-to="25">0</b><span>Things in one pill</span></div>
+    <div><b data-to="30">0</b><span>Tools in one pill</span></div>
     <div><b data-to="12">0</b><span>Ambient styles</span></div>
-    <div><b data-to="14">0</b><span>Cursor packs</span></div>
+    <div><b data-to="24">0</b><span>Cursor packs</span></div>
   </div>
 </div>
 
@@ -223,6 +258,20 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
+<section id="guide" style="padding-top:40px">
+  <div class="wrap">
+    <div class="eye rv">The full guide</div>
+    <h2 class="rv">Every feature, <span class="grad">explained.</span></h2>
+    <p class="lead rv">Everything DeskHalo can do, what it's for and how to use it. Pick a group or search.</p>
+    <div class="gd rv">
+      <div class="gtabs" id="gtabs"></div>
+      <label class="gsr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Search, like lyrics or OCR" autocomplete="off"></label>
+      <div class="gcount" id="gc"></div>
+      <div class="ggrid" id="gg"></div>
+    </div>
+  </div>
+</section>
+
 <section id="ambient" style="padding-top:60px">
   <div class="glow" style="width:900px;height:600px;left:50%;top:200px;transform:translateX(-50%);background:#db2777;opacity:.18"></div>
   <div class="wrap ctr" style="position:relative">
@@ -231,7 +280,7 @@ footer a:hover{color:var(--ink)}
     <p class="lead rv">Go full screen and your music takes over the display: time-synced lyrics, 3D album art, a glowing edge light and twelve styles to switch between.</p>
     <div class="amb rv" id="amb"><span class="nm" id="anm"></span></div>
     <div class="tabs" id="atabs"></div>
-    <div class="pills rv"><span>Edge light: Slow · Calm · Fast · Superfast · DJ</span><span>Notch and curved-edge shapes</span><span>Rainbow or your own colours</span><span>Lyrics font, size and colour</span><span>Works with Spotify and any player</span></div>
+    <div class="pills rv"><span>Edge light: Slow · Calm · Fast · Superfast · DJ</span><span>Notch and curved-edge shapes</span><span>Rainbow or your own colours</span><span>Lyrics font, size and colour</span><span>Spotify, YouTube Music, Apple Music and any player</span><span>Plain lyrics when synced ones are missing</span><span>HD cover lookup for blurry art</span></div>
   </div>
 </section>
 
@@ -239,9 +288,14 @@ footer a:hover{color:var(--ink)}
   <div class="wrap ctr">
     <div class="eye rv">Cursors</div>
     <h2 class="rv">Point with <span class="grad">personality.</span></h2>
-    <p class="lead rv">Fourteen original pointer packs, each with its own hand, text, resize and animated busy cursor. Sharp at any size, and your old pointers are one click away.</p>
+    <p class="lead rv">Twenty-four original pointer packs, each with its own hand, text, resize and animated busy cursor. Sharp at any size, and your old pointers are one click away.</p>
     <div class="curs" id="curs"></div>
-    <div class="try rv"><span>Hover a pack to try its pointer here.</span><button class="btn o sm" id="wear">Wear it on this page</button></div>
+    <div class="try rv"><span id="tryt">Hover a pack to try its pointer here.</span><button class="btn o sm" id="wear">Wear it on this page</button></div>
+    <div class="own">
+      <div class="card rv"><h3>Bring your own</h3><p>Add any Windows pack as a .zip, a folder, an install.inf, or single .cur, .ani and .png files. DeskHalo works out which file is which pointer.</p></div>
+      <div class="card rv"><h3>Linux packs work too</h3><p>Downloaded an X11 cursor theme? Drop the zip in and DeskHalo converts it to Windows cursors, animations included.</p></div>
+      <div class="card rv"><h3>Safe to try</h3><p>Your original pointers are backed up first. One click, or uninstalling, puts them back exactly.</p></div>
+    </div>
     <img class="win rv" src="media/ui/win-cursors.webp" alt="DeskHalo cursor settings" loading="lazy" style="margin:60px auto 0;width:min(900px,100%)">
   </div>
 </section>
@@ -329,15 +383,29 @@ footer a:hover{color:var(--ink)}
     <div class="eye rv">FAQ</div>
     <h2 class="rv">Questions, <span class="grad">answered.</span></h2>
     <div class="faq">
-      <details class="rv"><summary>Is DeskHalo free?</summary><p>Yes. No account, no ads, no trial. Ask and Translate use your own free Gemini key from Google AI Studio.</p></details>
-      <details class="rv"><summary>Was it called Island before?</summary><p>Yes, same app with a new name. Updating keeps your settings, notes and history. The download files still carry the old name for now so existing installs update smoothly.</p></details>
-      <details class="rv"><summary>Which Windows versions work?</summary><p>Windows 10 version 1809 or newer and Windows 11, 64-bit.</p></details>
-      <details class="rv"><summary>Does it work with Spotify, YouTube and other players?</summary><p>Anything that shows up in Windows' media controls: Spotify, browsers, Apple Music, VLC and more.</p></details>
-      <details class="rv"><summary>Will it slow down my games?</summary><p>No. Gaming mode reads frame times Windows already records and draws its own overlay. Nothing is injected into games. The pill can also hide when a full-screen app is open.</p></details>
+      <details class="rv"><summary>Is DeskHalo free?</summary><p>Yes. No account, no ads, no trial and no paid tier. Ask and Translate use your own free Gemini key from Google AI Studio, so you never pay anything.</p></details>
+      <details class="rv"><summary>Was it called Island before?</summary><p>Yes, same app with a new name. Updating keeps your settings, notes and history. The download files still carry the old name (IslandSetup.exe) so existing installs keep updating smoothly.</p></details>
+      <details class="rv"><summary>Which Windows versions work?</summary><p>Windows 10 version 1809 or newer and Windows 11, 64-bit. Laptops and desktops, one or several monitors, any display scaling.</p></details>
+      <details class="rv"><summary>Does it work with Spotify, YouTube Music and Apple Music?</summary><p>Yes, all three get full support: cover art, controls, a live visualizer and synced lyrics. Anything else that shows up in Windows media controls works too, such as browsers, VLC, Tidal, Deezer and JioSaavn.</p></details>
+      <details class="rv"><summary>Why do some songs have no lyrics?</summary><p>Lyrics come from the free lrclib.net library. If a song has no synced lyrics there, DeskHalo shows plain lyrics when they exist and tells you when there are none. Videos and podcasts are left alone.</p></details>
+      <details class="rv"><summary>Can I read lyrics in English letters?</summary><p>Yes. Turn on Lyrics in Hinglish and Punjabi, Hindi and Haryanvi songs show in English letters.</p></details>
+      <details class="rv"><summary>Does it need the internet?</summary><p>Only for things that are online by nature: lyrics, weather, currency rates, Gemini, mail, the speed test and update checks. The pill, music controls, clipboard, notes, timers, screen time, screenshots and cursors all work offline.</p></details>
+      <details class="rv"><summary>Will it slow down my PC or games?</summary><p>No. It uses well under 1% CPU and stops redrawing when you step away. Gaming mode reads frame times Windows already records and draws its own small overlay, so nothing is injected into games and anti-cheat stays happy. It can also hide or shrink while a game runs.</p></details>
+      <details class="rv"><summary>Will it cover my browser tabs?</summary><p>It steps aside on its own. When a full-size window sits under it, pick Slim line, Corner, Reserve space or See-through, for every app or only the ones you choose.</p></details>
+      <details class="rv"><summary>Can I change the keyboard shortcuts?</summary><p>Yes. Every shortcut in Settings › General can be changed or reset: open, hide, colour picker, screenshot, gaming, ambient, copy text and Ask.</p></details>
+      <details class="rv"><summary>Can PrtScn open DeskHalo screenshots?</summary><p>Yes, if you want it to. Switch PrtScn to DeskHalo in Settings › Screenshots, and hand it back to the Windows Snipping Tool any time with one click.</p></details>
+      <details class="rv"><summary>Where are my screenshots and notes saved?</summary><p>Screenshots go to the folder you pick (Pictures › Screenshots by default) as PNG, JPG or WebP. Notes stay on your PC and export as text, Markdown, HTML or PDF.</p></details>
+      <details class="rv"><summary>Is my Gemini key or email safe?</summary><p>Your key and mail sign-ins stay on your PC, encrypted by Windows, and only ever go to Google or Microsoft. The AI email assistant is off by default and never sends email by itself.</p></details>
+      <details class="rv"><summary>How do AI agent approvals work?</summary><p>DeskHalo connects to agents like Claude Code and Codex through their own hook settings. When one asks permission, a card appears in the pill. Nothing is ever approved without your click.</p></details>
       <details class="rv"><summary>Can I go back to my normal cursors?</summary><p>Yes. One click in Settings restores the pointers you had before, and uninstalling restores them too.</p></details>
-      <details class="rv"><summary>How do updates work?</summary><p>DeskHalo checks GitHub, verifies the download's SHA-256, installs it and reopens. You can turn checks off in Settings › Updates.</p></details>
-      <details class="rv"><summary>How do I uninstall it?</summary><p>Settings › Apps › Installed apps › DeskHalo › Uninstall. You'll be asked whether to keep your data.</p></details>
-      <details class="rv"><summary>What does it send online?</summary><p>No analytics or telemetry. It goes online only for the features you use, such as lyrics, weather, exchange rates, Gemini, mail and update checks. <a href="https://github.com/consoleisrealistic/dynamic-island-for-windows/blob/main/PRIVACY.md" style="color:#c4b5fd">Read the privacy policy</a>.</p></details>
+      <details class="rv"><summary>Does it work with more than one monitor?</summary><p>Yes. Pick which display the pill lives on in Settings › Appearance. Screenshots and the colour picker work across every display.</p></details>
+      <details class="rv"><summary>Does it start with Windows?</summary><p>Only if you want. Turn on Start with Windows in Settings › General and it launches quietly when you sign in.</p></details>
+      <details class="rv"><summary>How do updates work?</summary><p>DeskHalo checks GitHub at start-up and every 8 hours, verifies the download with SHA-256, installs it and reopens with everything kept. You can turn checks off in Settings › Updates.</p></details>
+      <details class="rv"><summary>Why does Windows say “Windows protected your PC”?</summary><p>SmartScreen warns about new apps that don’t have many downloads yet. Click More info, then Run anyway. You can check the file against SHA256SUMS.txt on the release page first.</p></details>
+      <details class="rv"><summary>Is there a portable version?</summary><p>Yes. Download Island-portable.zip from the release, extract it anywhere and run it. Nothing gets installed.</p></details>
+      <details class="rv"><summary>How do I uninstall it?</summary><p>Settings › Apps › Installed apps › DeskHalo › Uninstall. You’ll be asked whether to keep your data, and your original cursors and PrtScn key are put back.</p></details>
+      <details class="rv"><summary>What does it send online?</summary><p>No analytics or telemetry. It goes online only for the features you use. <a href="https://github.com/consoleisrealistic/dynamic-island-for-windows/blob/main/PRIVACY.md" style="color:#c4b5fd">Read the privacy policy</a>.</p></details>
+      <details class="rv"><summary>How do I report a bug or ask for a feature?</summary><p>Open an issue on <a href="https://github.com/consoleisrealistic/dynamic-island-for-windows/issues" style="color:#c4b5fd">GitHub</a> and tell us what happened. A screenshot helps a lot.</p></details>
     </div>
   </div>
 </section>
@@ -373,7 +441,8 @@ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$('#screen').cl
 
 const F=[
 ['The pill','idle','●','Always at the top','A slim pill with the time, date and weather that stays out of your way until something happens.'],
-['The pill','media','♫','Now playing','Whatever is playing shows up with its art and a live waveform. Synced lyrics can scroll right in the pill.'],
+['The pill','media','♫','Now playing','Spotify, YouTube Music, Apple Music or any player shows up with sharp art and a live waveform. Synced lyrics can scroll right in the pill.'],
+['The pill','track','♪','Song changes','When a new song starts, the pill peeks its title and artist for a moment, then tucks away again.'],
 ['The pill','home','⌂','Hover to expand','Hover and the pill opens into controls for music, volume and quick toggles like mic, camera and do not disturb.'],
 ['The pill','note','✉','Notifications','Messages from Discord, WhatsApp and other apps slide in with who sent them and a preview.'],
 ['The pill','copy','⧉','Copy confirmations','Every copy flashes a quick confirmation so you know it worked.'],
@@ -385,7 +454,7 @@ const F=[
 ['Smart','agents','⌘','AI agents','Watch Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Amp and more while they work, and approve their requests from the pill.'],
 ['Smart','time','⌛','Screen Time','See how long you spent in each app today, hour by hour, without leaving the pill.'],
 ['Smart','clip','☰','Clipboard history','Everything you copy is kept. Pin the things you paste daily and search the rest.'],
-['Smart','notes','✎','Notes','A scratchpad that’s always one hover away. Save it to a file whenever you like.'],
+['Smart','notes','✎','Notes','Real notes like on your phone: many notes, pins, colours, bold, headings, lists and checklists. Export any note as text, Markdown, HTML or PDF.'],
 ['Smart','todo','✓','To-do','Add tasks in plain language like “call mom tomorrow 6pm”. Due tasks pop up on time.'],
 ['Your day','cal','▦','Calendar','Your month at a glance with today, the time and the week number.'],
 ['Your day','meet','◉','Meetings','Your upcoming calls with who’s joining and a join button that opens the right app.'],
@@ -399,7 +468,8 @@ const F=[
 const list=$('#list'),desk=$('#desk');let g='',cur=0,auto=true,t0=performance.now();const DUR=4200;
 list.innerHTML=F.map((f,i)=>{const h=f[0]!==g?`<h4>${f[0]}</h4>`:'';g=f[0];return h+`<button data-i="${i}"><em>${f[2]}</em>${f[3]}</button>`}).join('');
 desk.innerHTML=F.map(f=>`<img data-k="${f[1]}" src="media/ui/${f[1]}.webp" alt="${f[3]}" loading="lazy" decoding="async">`).join('');
-$$('#desk img').forEach(im=>{const s=()=>im.style.width=(im.naturalWidth/2/900*100)+'%';im.complete&&im.naturalWidth?s():im.addEventListener('load',s)});
+function fitd(){$$('#desk img').forEach(im=>{if(!im.naturalWidth)return;const k=innerWidth<=700?1.75:innerWidth<=1000?1.3:1;im.style.width=Math.min(96,im.naturalWidth/2/900*100*k)+'%'})}
+$$('#desk img').forEach(im=>im.complete&&im.naturalWidth?fitd():im.addEventListener('load',fitd));addEventListener('resize',fitd);
 function pick(i){cur=i;t0=performance.now();$$('#list button').forEach((b,j)=>b.classList.toggle('on',j===i));$$('#desk img').forEach((m,j)=>m.classList.toggle('on',j===i));$('#ct').textContent=F[i][3];$('#cd').textContent=F[i][4];const b=$$('#list button')[i];if(innerWidth<=1000)list.scrollTo({left:b.offsetLeft-list.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}
 list.onclick=e=>{const b=e.target.closest('button');if(b){auto=false;pick(+b.dataset.i);$('#pg').style.width='100%'}};
 let xvis=false;new IntersectionObserver(es=>xvis=es[0].isIntersecting).observe(desk);
@@ -413,7 +483,8 @@ let ai=0,aauto=true;function apick(i){ai=i;$$('#amb img').forEach((m,j)=>m.class
 $('#atabs').onclick=e=>{const b=e.target.closest('button');if(b){aauto=false;apick(+b.dataset.i)}};apick(0);
 let avis=false;new IntersectionObserver(es=>avis=es[0].isIntersecting).observe(amb);setInterval(()=>{if(aauto&&avis&&!document.hidden)apick((ai+1)%A.length)},3200);
 
-const P=[['fluent','Fluent Light','Clean and tailless, in white',[4,3]],['fluentdark','Fluent Dark','Clean and tailless, in black',[4,3]],['arcane','Arcane Staff','A staff crowned with an emerald',[3,3]],['ronin','Ronin','A katana and a spinning shuriken',[3,3]],['inferno','Inferno','A living flame and a burning ring',[4,3]],['frost','Frost','An ice shard and a turning snowflake',[4,3]],['neon','Neon Pulse','Wireframe neon in cyan and magenta',[4,3]],['void','Void','A dark-matter orb and a black hole',[4,3]],['royal','Royal Gold','A golden spear set with a ruby',[3,3]],['volt','Volt','A lightning bolt with a spark ring',[4,3]],['dragon','Dragon Talon','A dragon claw and a burning eye',[3,3]],['sakura','Sakura','A soft petal pointer in bloom',[4,3]],['comet','Comet','A blazing comet with a cosmic tail',[2,2]],['pixel','8-Bit Hero','Every pointer in retro pixels',[2,2]]];
+const P=[['fluent','Fluent Light','Clean and tailless, in white',[4,3]],['fluentdark','Fluent Dark','Clean and tailless, in black',[4,3]],['arcane','Arcane Staff','A staff crowned with an emerald',[3,3]],['ronin','Ronin','A katana and a spinning shuriken',[3,3]],['inferno','Inferno','A living flame and a burning ring',[4,3]],['frost','Frost','An ice shard and a turning snowflake',[4,3]],['neon','Neon Pulse','Wireframe neon in cyan and magenta',[4,3]],['void','Void','A dark-matter orb and a black hole',[4,3]],['royal','Royal Gold','A golden spear set with a ruby',[3,3]],['volt','Volt','A lightning bolt with a spark ring',[4,3]],['dragon','Dragon Talon','A dragon claw and a burning eye',[3,3]],['sakura','Sakura','A soft petal pointer in bloom',[4,3]],['comet','Comet','A blazing comet with a cosmic tail',[2,2]],['pixel','8-Bit Hero','Every pointer in retro pixels',[2,2]],['nanotech','Nano Suit','Hero tech with a glowing core',[3,2]],['comic','Comic Hero','Bold ink, halftone and a burst',[3,2]],['voxel','Voxel','Chunky blocks and a cube loader',[1,1]],['tactical','Tactical Ops','Camo pointer and a radar sweep',[3,2]],['magical','Magical Girl','A star wand, hearts and sparkles',[3,3]],['ranger','Space Ranger','A ray gun and a little rocket',[3,3]],['viking','Viking','A rune axe and a round shield',[3,3]],['phoenix','Phoenix','A blazing feather and a flame',[2,2]],['crystal','Crystal Knight','A crystal sword and a gem',[2,2]],['mecha','Mecha','A plasma lance and a robot fist',[2,2]]];
+if(matchMedia('(hover:none)').matches)$('#tryt').textContent='Tap a pack, then wear its pointer on this page.';
 const cv=p=>`url(media/cur/${p[0]}.png) ${p[3][0]} ${p[3][1]}, auto`;let worn=0;
 $('#curs').innerHTML=P.map((p,i)=>`<div class="cu rv" data-i="${i}" style="cursor:${cv(p)}"><div class="ic"><img src="media/cur/${p[0]}-arrow.svg" alt=""><img src="media/cur/${p[0]}-hand.svg" alt=""><img src="media/cur/${p[0]}-busy.svg" alt=""></div><b>${p[1]}</b><small>${p[2]}</small></div>`).join('');
 $('#curs').addEventListener('pointerover',e=>{const c=e.target.closest('.cu');if(c)worn=+c.dataset.i});
@@ -425,10 +496,100 @@ $('#stabs').innerHTML=S.map((s,i)=>`<button data-i="${i}">${s[0]}</button>`).joi
 function spick(i){$$('#setv img').forEach((m,j)=>m.classList.toggle('on',j===i));$$('#stabs button').forEach((b,j)=>b.classList.toggle('on',j===i))}
 $('#stabs').onclick=e=>{const b=e.target.closest('button');if(b)spick(+b.dataset.i)};spick(0);
 
-const chipsx=['Synced lyrics','Hinglish lyrics','Spotify','YouTube','Gemini Ask','Translate','Copy text from screen','Claude Code','Codex','Cursor','Gemini CLI','OpenCode','Amp','Clipboard history','Gaming HUD','Real FPS','Focus timer','To-do','Water reminder','Speed test','Gmail','Outlook','Google Meet','Zoom','Teams','Weather','Calendar','Screenshots','Notes','Quick maths','Currency rates','Volume','Brightness','USB alerts','Battery','Auto updates','No telemetry'];
+const chipsx=['Synced lyrics','Hinglish lyrics','Spotify','YouTube Music','Apple Music','Notes','Reminders','Stopwatch','Colour picker','File shelf','App launcher','Antigravity','Copilot CLI','AI email assistant','Custom shortcuts','Linux cursor import','YouTube','Gemini Ask','Translate','Copy text from screen','Claude Code','Codex','Cursor','Gemini CLI','OpenCode','Amp','Clipboard history','Gaming HUD','Real FPS','Focus timer','To-do','Water reminder','Speed test','Gmail','Outlook','Google Meet','Zoom','Teams','Weather','Calendar','Screenshots','Notes','Quick maths','Currency rates','Volume','Brightness','USB alerts','Battery','Auto updates','No telemetry'];
 $('#mq').innerHTML=[...chipsx,...chipsx].map(c=>`<span>${c}</span>`).join('');
 
-$$('[data-c]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText($('#'+b.dataset.c).textContent).then(()=>toast('Copied')));
+
+const GD=[
+['Pill','●','Always-on pill','A slim pill at the top of the screen with the time and date. It stays tiny until something happens, then grows to show it.','Settings › Appearance'],
+['Pill','↕','Hover to open','Point at the pill (or scroll down on it) to open the full panel with tabs for every tool. It closes when the pointer leaves, after the delay you set.','Settings › General'],
+['Pill','ℹ','Rolling info','Date, day, weather, CPU and memory slide through next to the clock while nothing else is going on.','Settings › Widgets'],
+['Pill','⇅','Live network speed','Download and upload speed next to the clock, updated every second.','Settings › Widgets'],
+['Pill','◔','Eyes that follow you','Two little eyes in the idle pill watch your cursor move around the screen.','Settings › Widgets'],
+['Pill','▭','Steps aside for tabs','When a full-size window sits under it, the pill can shrink to a slim line, move to a corner, reserve space or go see-through, for every app or only ones you pick.','Settings › General'],
+['Pill','⛶','Hides in fullscreen','Games, films and presentations get the whole screen. The pill comes back when you leave fullscreen.','Settings › General'],
+['Pill','◐','Size, shape and theme','Pick the size, shape, position, theme, outline and which display it lives on. Springy liquid animations can be turned off.','Settings › Appearance'],
+['Pill','⌨','Custom shortcuts','Every shortcut can be changed: open, hide, colour picker, screenshot, gaming, ambient, copy text and Ask. Ctrl + Alt + Space opens DeskHalo by default.','Settings › General'],
+['Music','♫','Now playing','Cover art, title, artist, a progress bar and controls for whatever is playing: Spotify, YouTube Music, Apple Music, browsers, VLC and more.','Widgets'],
+['Music','≋','Audio visualizer','Animated bars that move with the sound while music plays.','Settings › Widgets'],
+['Music','❝','Synced lyrics','Lines appear in time with the song, in the pill and in full screen. Nudge the timing if a song is early or late. Plain lyrics show when synced ones are missing.','Settings › Widgets'],
+['Music','अ','Hinglish lyrics','Punjabi, Hindi and Haryanvi songs can show their lyrics in English letters.','Settings › Widgets'],
+['Music','▣','Sharp cover art','Blurry or tiny covers are swapped for a large version from Apple or Deezer, and covers with black bars are cropped.','Settings › Widgets'],
+['Music','♪','Song changes','When a new song starts, the pill peeks its title for a moment.','Settings › Alerts'],
+['Ambient','✺','Ambient mode','Press F in the panel (or your shortcut) and music takes over the screen with lyrics, 3D album art and twelve styles: Flow, Wall, Constellation, Punch, Messages, Studio, Depth, Lens, Code, Branches, Web and Lock screen.','Shortcut: Ctrl + Alt + F'],
+['Ambient','◌','Edge light','A glow around the whole screen that moves with the music. Speeds from slow to DJ, notch and curved shapes, rainbow or your own colours.','Settings › Glow'],
+['Ambient','Aa','Lyrics style','Change the lyrics font, size and colour, and switch styles with the arrow keys while it plays.','In ambient mode'],
+['Smart','✦','Ask','Ask Gemini anything from any app. It can search the web for current answers and shows its sources. Uses your own free key.','Ctrl + Alt + A'],
+['Smart','⇄','Translate','Translate between 160 languages, with the language detected for you.','Ask tab'],
+['Smart','⌖','Copy text from screen','Draw a box over anything on screen, even a video or an image, and its text is copied. Works offline with Windows, or with Gemini for tables and handwriting.','Ctrl + Alt + T'],
+['Smart','∑','Quick maths and units','Type sums, percentages, unit and currency conversions into Ask and get the answer straight away.','Ask tab'],
+['Smart','⌘','AI coding agents','Watch Claude Code, Codex, Cursor, Gemini CLI, Antigravity, Copilot CLI, OpenCode, Amp and Hermes while they work: what they are doing, which files changed and the diffs.','Settings › AI Agents'],
+['Smart','✓','Agent approvals','When an agent asks permission, a card appears in the pill so you can allow or deny without switching windows. Nothing is approved without your click.','Settings › AI Agents'],
+['Smart','✉','Mail','Gmail and Outlook in one inbox: new mail alerts, reading, replies, search and saved searches. Tracking images stay blocked until you allow a sender.','Settings › Mail'],
+['Smart','✎','AI email assistant','Summaries, reply ideas, rewrites and tasks pulled from an email, with the AI provider you choose. Off by default and it never sends anything by itself.','Settings › Mail'],
+['Productivity','✎','Notes','Real notes like on a phone: lots of notes, pins, colours, bold, italics, headings, lists and checklists. Export as text, Markdown, HTML or PDF.','Notes tab'],
+['Productivity','☑','To-do list','Type tasks in plain words like “call mom tomorrow 6pm”. The date and time are picked out for you and due tasks pop up on time.','To-do tab'],
+['Productivity','⏰','Reminders','Quick “remind me to…” notes that pop up when it is time.','Reminders tab'],
+['Productivity','◷','Timers and stopwatch','Several timers at once, a stopwatch and a 25/5 focus timer, with a countdown ring in the pill and a chime at the end.','Timers tab'],
+['Productivity','☰','Clipboard history','Everything you copy, searchable. Pin the things you paste every day. Only pins are saved to disk.','Clipboard tab'],
+['Productivity','⇩','File shelf','Drag files onto DeskHalo to park them, then drag them out wherever you need them.','Shelf tab'],
+['Productivity','⌕','App launcher','Search and open any Start menu app, and pin your favourites to the panel.','Apps tab'],
+['Productivity','🎨','Colour picker','Pick any colour on screen and copy it as HEX or RGB.','Ctrl + Alt + C'],
+['Your day','▦','Calendar','Your month at a glance with today, the time and the week number.','Calendar tab'],
+['Your day','◉','Meetings','Google Meet, Zoom and Teams calls with who is joining, a reminder before they start and a Join button that opens the right app.','Settings › Connect'],
+['Your day','☀','Weather','Current conditions, the next hours with rain chance and a five-day forecast, plus alerts for rain, storms and extreme heat.','Settings › Connect'],
+['Your day','💧','Water tracker','Log glasses with a tap, set a daily goal and get gentle reminders during the hours you choose.','Water tab'],
+['Your day','⌛','Screen Time','Every minute of your day by app and by hour, with time away left out. See days and weeks, top apps, longest focus and busiest hour. Window titles are never saved.','Settings › Screen Time'],
+['Screenshots','⎙','Capture','Region, window or full screen, with an optional delay. Use PrtScn for DeskHalo or hand it back to Windows any time.','Settings › Screenshots'],
+['Screenshots','✂','Editor','Crop, add a background, padding, rounded corners, shadow and a window frame, and stamp your own watermark.','After a capture'],
+['Screenshots','⇪','Save your way','PNG, JPG or WebP, quality, size and file names of your choice, copied to the clipboard too.','Settings › Screenshots'],
+['Screenshots','▤','Your screenshots','Recent shots in the panel. Hide one from the list or send it to the Recycle Bin straight from DeskHalo.','Screenshots tab'],
+['Alerts','🔔','App notifications','Messages from Discord, WhatsApp and other apps slide in with who sent them and a preview. Clear them one by one or all together.','Settings › Alerts'],
+['Alerts','🎧','Calls and Discord voice','A pop-up when you join or leave a Discord voice call, with a disconnect button.','Settings › Alerts'],
+['Alerts','⏏','Devices','USB drives, headphones, microphones, displays, cameras, keyboards and mice show up as they connect or disconnect.','Settings › Alerts'],
+['Alerts','🔋','Battery and charging','Charger plugged in or out and low battery warnings.','Settings › Alerts'],
+['Alerts','⇣','Downloads','A notice when a new file lands in your Downloads folder.','Settings › Alerts'],
+['Alerts','⧉','Copy, Caps Lock and network','A quick flash when you copy, when Caps Lock turns on or off, and when the internet drops or comes back.','Settings › Alerts'],
+['Alerts','◑','Volume and brightness','A clean slider replaces the Windows volume and brightness pop-ups.','Settings › Alerts'],
+['System','▤','System stats','CPU, memory, disk, network and per-core load, live.','Stats tab'],
+['System','🔊','Sound and display','Switch speakers, headphones and microphones and set volume and brightness in one place.','Controls tab'],
+['System','⇅','Speed test','Ping, download and upload against Cloudflare, only when you press Start.','Speed tab'],
+['System','↻','Self-updating','DeskHalo checks for updates, verifies the download and installs it for you, keeping everything you set.','Settings › Updates'],
+['System','⚡','Featherweight','Under 1% CPU. It stops redrawing when you step away, pauses what you can’t see and freezes the visualizer on battery if you like.','Settings › Appearance'],
+['Gaming','🎮','Game detection','Games from Steam, Epic, Riot and other libraries are spotted automatically, and the pill shrinks to a mini pill or hides.','Settings › Gaming'],
+['Gaming','◎','Gaming dashboard','CPU, GPU, VRAM, RAM, ping and battery in one view, with one-tap game mode.','Gaming tab'],
+['Gaming','▭','In-game stats','Real FPS, CPU, GPU, RAM, ping and GPU temperature in a tiny overlay, plus heat warnings. Nothing is injected into games.','Settings › Gaming'],
+['Gaming','⛨','Clicks stay in the game','While a game runs the pill lets clicks pass straight through, so it never steals focus mid-match.','Automatic'],
+['Gaming','🔕','Quiet while gaming','Choose which alerts can interrupt a game. Timers and reminders always get through.','Settings › Gaming'],
+['Cursors','➤','24 cursor packs','Original pointer packs, from clean Fluent to Ronin, Inferno, Comic Hero, Viking and Mecha, each with matching hand, text, resize and animated busy pointers.','Settings › Cursors'],
+['Cursors','⤢','Any size','Every pack is drawn from vectors, so it stays sharp at every pointer size.','Settings › Cursors'],
+['Cursors','⇪','Import your own','Add Windows packs as .zip, folder, .inf, .cur, .ani or .png, or a Linux cursor theme, which is converted for you.','Settings › Cursors'],
+['Cursors','↺','One-click restore','Your original pointers are saved first, and come back with one click or when you uninstall.','Settings › Cursors'],
+['Privacy','🛡','No account, no telemetry','Nothing is tracked. DeskHalo only goes online for the features you use, and your data stays on your PC.','Privacy policy'],
+];
+const GC=['All',...new Set(GD.map(g=>g[0]))];let gcat=innerWidth<=700?GC[1]:'All';
+$('#gtabs').innerHTML=GC.map(c=>`<button data-c="${c}">${c}</button>`).join('');
+function gdraw(){const q=$('#gq').value.trim().toLowerCase();const r=GD.filter(g=>(gcat==='All'||g[0]===gcat)&&(!q||(g[2]+' '+g[3]+' '+g[0]).toLowerCase().includes(q)));
+$$('#gtabs button').forEach(b=>b.classList.toggle('on',b.dataset.c===gcat));
+$('#gc').textContent=r.length+(r.length===1?' feature':' features');
+$('#gg').innerHTML=r.map((g,i)=>`<div class="gi" style="animation-delay:${Math.min(i,12)*30}ms"><div class="t"><em>${g[1]}</em><h3>${g[2]}</h3></div><p>${g[3]}</p><small>${g[4]}</small></div>`).join('')||'<p style="color:var(--dim)">Nothing matches that. Try another word.</p>'}
+$('#gtabs').onclick=e=>{const b=e.target.closest('button');if(b){gcat=b.dataset.c;gdraw()}};$('#gq').oninput=gdraw;gdraw();
+
+const nav=$('#nav'),menu=$('#menu');
+$('#mb').onclick=()=>{const o=!menu.classList.contains('on');menu.classList.toggle('on',o);nav.classList.toggle('o',o)};
+menu.onclick=e=>{if(e.target.closest('a')){menu.classList.remove('on');nav.classList.remove('o')}};
+addEventListener('scroll',()=>{if(menu.classList.contains('on')&&Math.abs(scrollY-(menu._y??scrollY))>60){menu.classList.remove('on');nav.classList.remove('o')}menu._y=menu.classList.contains('on')?(menu._y??scrollY):undefined},{passive:true});
+
+(()=>{const ok=e=>e.target&&e.target.closest&&e.target.closest('input');
+['copy','cut','paste','contextmenu','selectstart','dragstart','drop'].forEach(n=>document.addEventListener(n,e=>{if(!ok(e))e.preventDefault()},{capture:true}));
+document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
+if(k==='f12'||(m&&e.shiftKey&&['i','j','c','k'].includes(k))||(m&&['u','s','p'].includes(k))||(m&&['c','x','a'].includes(k)&&!ok(e))){e.preventDefault();e.stopPropagation()}},{capture:true});
+document.addEventListener('selectionchange',()=>{const s=getSelection();if(s&&s.rangeCount&&!ok({target:s.anchorNode&&s.anchorNode.parentElement}))s.removeAllRanges()});
+$$('img,video').forEach(x=>x.setAttribute('draggable','false'));
+new MutationObserver(()=>$$('img:not([draggable])').forEach(x=>x.setAttribute('draggable','false'))).observe(document.body,{childList:true,subtree:true});
+addEventListener('beforeprint',()=>document.body.style.display='none');addEventListener('afterprint',()=>document.body.style.display='')})();
+
+$$('button[data-c^="cmd"]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText($('#'+b.dataset.c).textContent).then(()=>toast('Copied')));
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),1600)}
 watch();
 
