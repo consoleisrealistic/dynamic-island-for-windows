@@ -335,7 +335,7 @@ footer a:hover{color:var(--ink)}
     <div class="four">
       <div class="card rv"><h3>Still when you're away</h3><p>After a minute without input the pill stops redrawing and checks in less often.</p></div>
       <div class="card rv"><h3>Only what you can see</h3><p>Hidden panels and animations pause. The visualizer frame rate is yours to set.</p></div>
-      <div class="card rv"><h3>Loads on demand</h3><p>Heavy parts like mail sign-in load only when you open them.</p></div>
+      <div class="card rv"><h3>Loads on demand</h3><p>Heavy parts like Ask, AI agents and the screenshot editor load only when you open them.</p></div>
       <div class="card rv"><h3>Gives memory back</h3><p>Panels release their memory when they close, so long sessions stay lean.</p></div>
     </div>
     <div class="mq"><div id="mq"></div></div>
@@ -389,13 +389,13 @@ footer a:hover{color:var(--ink)}
       <details class="rv"><summary>Does it work with Spotify, YouTube Music and Apple Music?</summary><p>Yes, all three get full support: cover art, controls, a live visualizer and synced lyrics. Anything else that shows up in Windows media controls works too, such as browsers, VLC, Tidal, Deezer and JioSaavn.</p></details>
       <details class="rv"><summary>Why do some songs have no lyrics?</summary><p>Lyrics come from the free lrclib.net library. If a song has no synced lyrics there, DeskHalo shows plain lyrics when they exist and tells you when there are none. Videos and podcasts are left alone.</p></details>
       <details class="rv"><summary>Can I read lyrics in English letters?</summary><p>Yes. Turn on Lyrics in Hinglish and Punjabi, Hindi and Haryanvi songs show in English letters.</p></details>
-      <details class="rv"><summary>Does it need the internet?</summary><p>Only for things that are online by nature: lyrics, weather, currency rates, Gemini, mail, the speed test and update checks. The pill, music controls, clipboard, notes, timers, screen time, screenshots and cursors all work offline.</p></details>
+      <details class="rv"><summary>Does it need the internet?</summary><p>Only for things that are online by nature: lyrics, weather, currency rates, Gemini, the speed test and update checks. The pill, music controls, clipboard, notes, timers, screen time, screenshots and cursors all work offline.</p></details>
       <details class="rv"><summary>Will it slow down my PC or games?</summary><p>No. It uses well under 1% CPU and stops redrawing when you step away. Gaming mode reads frame times Windows already records and draws its own small overlay, so nothing is injected into games and anti-cheat stays happy. It can also hide or shrink while a game runs.</p></details>
       <details class="rv"><summary>Will it cover my browser tabs?</summary><p>It steps aside on its own. When a full-size window sits under it, pick Slim line, Corner, Reserve space or See-through, for every app or only the ones you choose.</p></details>
       <details class="rv"><summary>Can I change the keyboard shortcuts?</summary><p>Yes. Every shortcut in Settings › General can be changed or reset: open, hide, colour picker, screenshot, gaming, ambient, copy text and Ask.</p></details>
       <details class="rv"><summary>Can PrtScn open DeskHalo screenshots?</summary><p>Yes, if you want it to. Switch PrtScn to DeskHalo in Settings › Screenshots, and hand it back to the Windows Snipping Tool any time with one click.</p></details>
       <details class="rv"><summary>Where are my screenshots and notes saved?</summary><p>Screenshots go to the folder you pick (Pictures › Screenshots by default) as PNG, JPG or WebP. Notes stay on your PC and export as text, Markdown, HTML or PDF.</p></details>
-      <details class="rv"><summary>Is my Gemini key or email safe?</summary><p>Your key and mail sign-ins stay on your PC, encrypted by Windows, and only ever go to Google or Microsoft. The AI email assistant is off by default and never sends email by itself.</p></details>
+      <details class="rv"><summary>Is my Gemini key safe?</summary><p>Your key stays on your PC, encrypted by Windows, and is only ever sent to Google when you use Ask, Translate or smart OCR.</p></details>
       <details class="rv"><summary>How do AI agent approvals work?</summary><p>DeskHalo connects to agents like Claude Code and Codex through their own hook settings. When one asks permission, a card appears in the pill. Nothing is ever approved without your click.</p></details>
       <details class="rv"><summary>Can I go back to my normal cursors?</summary><p>Yes. One click in Settings restores the pointers you had before, and uninstalling restores them too.</p></details>
       <details class="rv"><summary>Does it work with more than one monitor?</summary><p>Yes. Pick which display the pill lives on in Settings › Appearance. Screenshots and the colour picker work across every display.</p></details>
@@ -496,7 +496,7 @@ $('#stabs').innerHTML=S.map((s,i)=>`<button data-i="${i}">${s[0]}</button>`).joi
 function spick(i){$$('#setv img').forEach((m,j)=>m.classList.toggle('on',j===i));$$('#stabs button').forEach((b,j)=>b.classList.toggle('on',j===i))}
 $('#stabs').onclick=e=>{const b=e.target.closest('button');if(b)spick(+b.dataset.i)};spick(0);
 
-const chipsx=['Synced lyrics','Hinglish lyrics','Spotify','YouTube Music','Apple Music','Notes','Reminders','Stopwatch','Colour picker','File shelf','App launcher','Antigravity','Copilot CLI','AI email assistant','Custom shortcuts','Linux cursor import','YouTube','Gemini Ask','Translate','Copy text from screen','Claude Code','Codex','Cursor','Gemini CLI','OpenCode','Amp','Clipboard history','Gaming HUD','Real FPS','Focus timer','To-do','Water reminder','Speed test','Gmail','Outlook','Google Meet','Zoom','Teams','Weather','Calendar','Screenshots','Notes','Quick maths','Currency rates','Volume','Brightness','USB alerts','Battery','Auto updates','No telemetry'];
+const chipsx=['Synced lyrics','Hinglish lyrics','Spotify','YouTube Music','Apple Music','Notes','Reminders','Stopwatch','Colour picker','File shelf','App launcher','Antigravity','Copilot CLI','Custom shortcuts','Linux cursor import','YouTube','Gemini Ask','Translate','Copy text from screen','Claude Code','Codex','Cursor','Gemini CLI','OpenCode','Amp','Clipboard history','Gaming HUD','Real FPS','Focus timer','To-do','Water reminder','Speed test','Google Meet','Zoom','Teams','Weather','Calendar','Screenshots','Notes','Quick maths','Currency rates','Volume','Brightness','USB alerts','Battery','Auto updates','No telemetry'];
 $('#mq').innerHTML=[...chipsx,...chipsx].map(c=>`<span>${c}</span>`).join('');
 
 
@@ -525,8 +525,6 @@ const GD=[
 ['Smart','∑','Quick maths and units','Type sums, percentages, unit and currency conversions into Ask and get the answer straight away.','Ask tab'],
 ['Smart','⌘','AI coding agents','Watch Claude Code, Codex, Cursor, Gemini CLI, Antigravity, Copilot CLI, OpenCode, Amp and Hermes while they work: what they are doing, which files changed and the diffs.','Settings › AI Agents'],
 ['Smart','✓','Agent approvals','When an agent asks permission, a card appears in the pill so you can allow or deny without switching windows. Nothing is approved without your click.','Settings › AI Agents'],
-['Smart','✉','Mail','Gmail and Outlook in one inbox: new mail alerts, reading, replies, search and saved searches. Tracking images stay blocked until you allow a sender.','Settings › Mail'],
-['Smart','✎','AI email assistant','Summaries, reply ideas, rewrites and tasks pulled from an email, with the AI provider you choose. Off by default and it never sends anything by itself.','Settings › Mail'],
 ['Productivity','✎','Notes','Real notes like on a phone: lots of notes, pins, colours, bold, italics, headings, lists and checklists. Export as text, Markdown, HTML or PDF.','Notes tab'],
 ['Productivity','☑','To-do list','Type tasks in plain words like “call mom tomorrow 6pm”. The date and time are picked out for you and due tasks pop up on time.','To-do tab'],
 ['Productivity','⏰','Reminders','Quick “remind me to…” notes that pop up when it is time.','Reminders tab'],
