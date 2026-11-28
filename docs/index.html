@@ -140,7 +140,7 @@ h2{font-size:clamp(36px,5.2vw,68px);line-height:1;letter-spacing:-.045em;font-we
 .bul li{padding-left:30px;position:relative;color:var(--dim)}
 .bul li b{color:var(--ink);font-weight:600}
 .bul li::before{content:"";position:absolute;left:0;top:.35em;width:18px;height:18px;border-radius:6px;background:linear-gradient(135deg,var(--a),var(--c))}
-.setv{position:relative;margin-top:50px;aspect-ratio:1144/814;max-width:980px;margin-left:auto;margin-right:auto}
+.setv{position:relative;margin-top:30px;aspect-ratio:1119/786;max-width:980px;margin-left:auto;margin-right:auto}
 .setv img{position:absolute;inset:0;width:100%;opacity:0;transition:opacity .5s}
 .setv img.on{opacity:1}
 .four{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px}
@@ -178,6 +178,8 @@ h2{font-size:clamp(36px,5.2vw,68px);line-height:1;letter-spacing:-.045em;font-we
 .gtabs::-webkit-scrollbar{display:none}
 .gtabs button{flex:none;font:600 13.5px Inter;color:var(--dim);background:rgba(255,255,255,.03);border:1px solid var(--line);padding:9px 16px;border-radius:999px;cursor:pointer;transition:.2s}
 .gtabs button.on{color:#000;background:#fff;border-color:#fff}
+.gtabs.st{margin-top:26px;flex-wrap:wrap;justify-content:center}
+@media (max-width:700px){.gtabs.st{flex-wrap:nowrap;justify-content:flex-start}}
 .gsr{display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);max-width:460px}
 .gsr input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font:15px Inter;-webkit-appearance:none;appearance:none}
 .gsr svg{flex:none;opacity:.5}
@@ -322,8 +324,8 @@ footer a:hover{color:var(--ink)}
   <div class="wrap ctr">
     <div class="eye rv">Make it yours</div>
     <h2 class="rv">Every pixel is <span class="grad">a setting.</span></h2>
-    <p class="lead rv">Size, shape, position, theme, glow, what each click does, how it behaves around full-screen apps and which widgets show up.</p>
-    <div class="tabs" id="stabs"></div>
+    <p class="lead rv">Thirteen pages of settings, from size, theme and glow to shortcuts, agents, screenshots and alerts. These are real captures.</p>
+    <div class="gtabs st" id="stabs"></div>
     <div class="setv rv" id="setv"></div>
   </div>
 </section>
@@ -490,10 +492,10 @@ $('#curs').innerHTML=P.map((p,i)=>`<div class="cu rv" data-i="${i}" style="curso
 $('#curs').addEventListener('pointerover',e=>{const c=e.target.closest('.cu');if(c)worn=+c.dataset.i});
 $('#wear').onclick=()=>{const on=document.body.dataset.worn===String(worn);document.body.style.cursor=on?'':cv(P[worn]);document.body.dataset.worn=on?'':String(worn);$('#wear').textContent=on?'Wear it on this page':'Take it off';toast(on?'Back to your pointer':P[worn][1]+' on')};
 
-const S=[['General','set'],['Appearance','setlook'],['Glow','setglow'],['Cursors','cursors']];
+const S=[['General','general'],['Appearance','appearance'],['Widgets','widgets'],['Ask & Translate','ask'],['AI Agents','agents'],['Screenshots','shots'],['Screen Time','time'],['Cursors','cursors'],['Gaming','game'],['Glow','glow'],['Alerts','alerts'],['Connect','connect'],['Updates','updates']];
 $('#setv').innerHTML=S.map(s=>`<img class="win" src="media/ui/win-${s[1]}.webp" alt="${s[0]} settings" loading="lazy">`).join('');
 $('#stabs').innerHTML=S.map((s,i)=>`<button data-i="${i}">${s[0]}</button>`).join('');
-function spick(i){$$('#setv img').forEach((m,j)=>m.classList.toggle('on',j===i));$$('#stabs button').forEach((b,j)=>b.classList.toggle('on',j===i))}
+function spick(i){const b=$$('#stabs button')[i];if(b&&$('#stabs').scrollWidth>$('#stabs').clientWidth)$('#stabs').scrollTo({left:b.offsetLeft-$('#stabs').clientWidth/2+b.offsetWidth/2,behavior:'smooth'});$$('#setv img').forEach((m,j)=>m.classList.toggle('on',j===i));$$('#stabs button').forEach((b,j)=>b.classList.toggle('on',j===i))}
 $('#stabs').onclick=e=>{const b=e.target.closest('button');if(b)spick(+b.dataset.i)};spick(0);
 
 const chipsx=['Synced lyrics','Hinglish lyrics','Spotify','YouTube Music','Apple Music','Notes','Reminders','Stopwatch','Colour picker','File shelf','App launcher','Antigravity','Copilot CLI','Custom shortcuts','Linux cursor import','YouTube','Gemini Ask','Translate','Copy text from screen','Claude Code','Codex','Cursor','Gemini CLI','OpenCode','Amp','Clipboard history','Gaming HUD','Real FPS','Focus timer','To-do','Water reminder','Speed test','Google Meet','Zoom','Teams','Weather','Calendar','Screenshots','Notes','Quick maths','Currency rates','Volume','Brightness','USB alerts','Battery','Auto updates','No telemetry'];
