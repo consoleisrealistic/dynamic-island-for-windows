@@ -224,7 +224,7 @@ footer a:hover{color:var(--ink)}
     <a class="tag rv" href="#new"><b id="tagv">New</b><span id="tagt">Notes, 24 cursor packs, YouTube Music</span></a>
     <h1 class="rv">The Dynamic Island,<br><span class="grad">made for Windows.</span></h1>
     <p class="sub rv">DeskHalo lives at the top of your screen. It shows what's playing with synced lyrics, answers questions, watches your coding agents, tracks your day and pops up only when something matters.</p>
-    <div class="cta rv"><a class="btn p" href="#download" id="cta1"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Download free</a><a class="btn o" href="#guide">See every feature</a></div>
+    <div class="cta rv"><a class="btn p" href="#download" id="cta1"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Download free</a><a class="btn o" href="https://apps.microsoft.com/detail/9N1NRZLGGZ8M?mode=direct" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>Microsoft Store</a><a class="btn o" href="#guide">See every feature</a></div>
     <div class="meta rv"><span><i></i><b id="dlh">—</b>&nbsp;downloads</span><span>Windows 10 &amp; 11</span><span>No account</span><span>No telemetry</span></div>
   </div>
   <div class="screen rv" id="screen">
@@ -365,13 +365,15 @@ footer a:hover{color:var(--ink)}
         <div class="kv"><span>Released</span><b id="dd">—</b><span>Size</span><b id="ds">—</b><span>Downloads</span><b id="dc">—</b><span>SHA-256</span><code id="dh">—</code></div>
       </div>
       <div class="card rv">
-        <h3>One command</h3><p>Open PowerShell and paste this. It checks the download's SHA-256 before installing.</p>
+        <h3>Microsoft Store</h3><p>The easiest way. No security warning, and the Store keeps it updated. Cursor packs are coming to the Store version in a later update.</p>
+        <div class="cta" style="justify-content:flex-start;margin-top:16px"><a class="btn p" href="https://apps.microsoft.com/detail/9N1NRZLGGZ8M?mode=direct" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>Get it from Microsoft Store</a></div>
+        <h3 style="margin-top:26px">One command</h3><p>Open PowerShell and paste this. It checks the download's SHA-256 before installing.</p>
         <div class="cmd"><code id="cmd1">irm https://raw.githubusercontent.com/consoleisrealistic/dynamic-island-for-windows/main/install.ps1 | iex</code><button data-c="cmd1">Copy</button></div>
         <h3 style="margin-top:26px">Portable</h3><p>Prefer no installer? Get <b>Island-portable.zip</b> from the release, extract it and run it.</p>
       </div>
     </div>
     <h3 class="rv" style="font-size:24px;margin:64px 0 6px;letter-spacing:-.02em">Seeing “Windows protected your PC”?</h3>
-    <p class="rv" style="color:var(--dim)">SmartScreen shows this for new apps that don't have many downloads yet. It's normal for small independent apps.</p>
+    <p class="rv" style="color:var(--dim)">SmartScreen shows this for new apps that don't have many downloads yet. It's normal for small independent apps. Getting DeskHalo from the <a href="https://apps.microsoft.com/detail/9N1NRZLGGZ8M?mode=direct" target="_blank" rel="noopener" style="color:#c4b5fd">Microsoft Store</a> skips it entirely.</p>
     <div class="three">
       <div class="card step rv"><b>STEP 1</b><h3 style="margin-top:10px">Click “More info”</h3><p>The small link under the message.</p></div>
       <div class="card step rv"><b>STEP 2</b><h3 style="margin-top:10px">Click “Run anyway”</h3><p>It appears once you've clicked More info.</p></div>
@@ -386,6 +388,7 @@ footer a:hover{color:var(--ink)}
     <h2 class="rv">Questions, <span class="grad">answered.</span></h2>
     <div class="faq">
       <details class="rv"><summary>Is DeskHalo free?</summary><p>Yes. No account, no ads, no trial and no paid tier. Ask and Translate use your own free Gemini key from Google AI Studio, so you never pay anything.</p></details>
+      <details class="rv"><summary>Is DeskHalo on the Microsoft Store?</summary><p>Yes. <a href="https://apps.microsoft.com/detail/9N1NRZLGGZ8M?mode=direct" target="_blank" rel="noopener" style="color:#c4b5fd">Get it from the Microsoft Store</a> for one-click install and automatic updates. The Store version has everything except cursor packs for now; those come in a later update. The GitHub download has every feature.</p></details>
       <details class="rv"><summary>Was it called Island before?</summary><p>Yes, same app with a new name. Updating keeps your settings, notes and history. The download files still carry the old name (IslandSetup.exe) so existing installs keep updating smoothly.</p></details>
       <details class="rv"><summary>Which Windows versions work?</summary><p>Windows 10 version 1809 or newer and Windows 11, 64-bit. Laptops and desktops, one or several monitors, any display scaling.</p></details>
       <details class="rv"><summary>Does it work with Spotify, YouTube Music and Apple Music?</summary><p>Yes, all three get full support: cover art, controls, a live visualizer and synced lyrics. Anything else that shows up in Windows media controls works too, such as browsers, VLC, Tidal, Deezer and JioSaavn.</p></details>
@@ -417,7 +420,7 @@ footer a:hover{color:var(--ink)}
   <div class="wrap" style="position:relative">
     <h2 class="rv">Crown your <span class="grad">screen.</span></h2>
     <p class="lead rv" style="margin:24px auto 36px">Join <b id="dlf">everyone</b> who already put DeskHalo on top.</p>
-    <div class="cta rv"><a class="btn p" href="#download">Download DeskHalo</a><a class="btn o" href="https://github.com/consoleisrealistic/dynamic-island-for-windows/issues" target="_blank" rel="noopener">Request a feature</a></div>
+    <div class="cta rv"><a class="btn p" href="#download">Download DeskHalo</a><a class="btn o" href="https://apps.microsoft.com/detail/9N1NRZLGGZ8M?mode=direct" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>Microsoft Store</a><a class="btn o" href="https://github.com/consoleisrealistic/dynamic-island-for-windows/issues" target="_blank" rel="noopener">Request a feature</a></div>
   </div>
 </section>
 

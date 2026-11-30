@@ -11,7 +11,7 @@ Music, AI answers, notifications, timers, clipboard and live stats, right at the
 [![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4?logo=windows&logoColor=white)](#system-requirements)
 [![License: Freeware](https://img.shields.io/badge/license-freeware-ec48be)](LICENSE)
 
-[**Download**](https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/latest/download/IslandSetup.exe) &nbsp;·&nbsp; [**Watch the demo**](https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/latest/download/Island-demo.mp4) &nbsp;·&nbsp; [**Website**](https://deskhalo.online) &nbsp;·&nbsp; [**Release notes**](https://github.com/consoleisrealistic/dynamic-island-for-windows/releases)
+[**Download**](https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/latest/download/IslandSetup.exe) &nbsp;·&nbsp; [**Microsoft Store**](https://apps.microsoft.com/detail/9N1NRZLGGZ8M) &nbsp;·&nbsp; [**Watch the demo**](https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/latest/download/Island-demo.mp4) &nbsp;·&nbsp; [**Website**](https://deskhalo.online) &nbsp;·&nbsp; [**Release notes**](https://github.com/consoleisrealistic/dynamic-island-for-windows/releases)
 
 <a href="https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/latest/download/Island-demo.mp4"><img src="assets/demo.gif" width="760" alt="DeskHalo demo: hovering over the island opens the now playing view"></a>
 
