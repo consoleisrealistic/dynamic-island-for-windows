@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeskHalo privacy policy</title><meta name="description" content="What DeskHalo does with information: no accounts, analytics or tracking."><link rel="icon" href="assets/favicon.ico">
+<style>
+body{margin:0;background:#050507;color:#ededf0;font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:820px;margin:0 auto;padding:40px 22px 80px}
+nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px}
+nav a{color:#ededf0;text-decoration:none;font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px}
+nav a.b{font-size:14px;font-weight:600;background:#fff;color:#000;padding:8px 16px;border-radius:999px}
+h1{font-size:36px;letter-spacing:-.03em;line-height:1.15;margin:0 0 6px}h2{font-size:22px;margin:38px 0 10px;letter-spacing:-.02em}
+p,li{color:#b4b4bd}a{color:#c4b5fd}strong{color:#ededf0}code{background:#16161c;padding:2px 6px;border-radius:6px;font-size:.88em;color:#ededf0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0;display:block;overflow-x:auto}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #22222a;vertical-align:top;color:#b4b4bd}th{color:#ededf0;background:#101015}
+.card{border:1px solid #22222a;background:#0d0d12;border-radius:18px;padding:22px 24px;margin:16px 0}
+footer{margin-top:60px;color:#6b6b75;font-size:13px}footer a{color:#9a9aa5;margin-right:16px}
+</style></head><body><div class="w">
+<nav><a href="/"><img src="assets/apple-touch-icon.png" width="28" height="28" alt="" style="border-radius:8px">DeskHalo</a><a class="b" href="/#download">Download</a></nav>
+<h1>DeskHalo privacy policy</h1>
+<p><em>Last updated: 30 November 2026</em></p>
+<p>DeskHalo is a desktop app that runs on your computer. This policy explains what it does with information.</p>
+<h2>The short version</h2>
+<ul>
+<li>DeskHalo has <strong>no accounts, analytics, telemetry, ads or tracking</strong>.</li>
+<li>Your settings, notes, clipboard history, reminders and other data stay on your PC in <code>%APPDATA%\island</code> (in the Microsoft Store version, inside the app's own private storage, which Windows removes when you uninstall).</li>
+<li>DeskHalo only connects to the internet for the features listed below, and only when you use them.</li>
+</ul>
+<h2>Online features</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Service</th>
+<th>What DeskHalo sends</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Synced lyrics</td>
+<td><a href="https://lrclib.net">LRCLIB</a></td>
+<td>Title, artist and length of the song that is playing</td>
+<td>When a new song starts and lyrics are turned on</td>
+</tr>
+<tr>
+<td>Weather</td>
+<td><a href="https://open-meteo.com">Open-Meteo</a></td>
+<td>The city you type, or coordinates for it</td>
+<td>Every 15 to 180 minutes, as you set it, when weather is on</td>
+</tr>
+<tr>
+<td>Weather location</td>
+<td><a href="https://ipapi.co">ipapi.co</a>, with <a href="https://ipwho.is">ipwho.is</a> as a fallback</td>
+<td>Your IP address, to estimate your city</td>
+<td>When you press <em>Detect automatically</em></td>
+</tr>
+<tr>
+<td>Meeting Quick Join</td>
+<td><a href="https://developers.google.com/calendar">Google Calendar API</a></td>
+<td>Requests for your upcoming events, using read-only access you grant</td>
+<td>Only after you connect your Google account in Settings › Connect</td>
+</tr>
+<tr>
+<td>Ask, Translate and the OCR fallback</td>
+<td><a href="https://ai.google.dev/gemini-api/terms">Google Gemini API</a>, using your own API key</td>
+<td>The question, text or screenshot area you choose to send, and the conversation it belongs to</td>
+<td>Only when you use these features with a key saved in Settings › Ask &amp; Translate</td>
+</tr>
+<tr>
+<td>Currency conversion</td>
+<td><a href="https://www.exchangerate-api.com">ExchangeRate-API</a> (open.er-api.com)</td>
+<td>A request for current exchange rates</td>
+<td>When you convert a currency</td>
+</tr>
+<tr>
+<td>Speed test</td>
+<td>Cloudflare, Hetzner, OVH or Linode public test servers, or a server you add</td>
+<td>Test data to measure speed</td>
+<td>Only when you start a test</td>
+</tr>
+<tr>
+<td>AI agent icons</td>
+<td>Google and DuckDuckGo favicon services</td>
+<td>The website name of each coding agent DeskHalo detects</td>
+<td>Once, when icons are first fetched</td>
+</tr>
+<tr>
+<td>Update checks (GitHub version only)</td>
+<td><a href="https://github.com">GitHub</a></td>
+<td>A request for <code>version.json</code>, and the installer download if you choose to update</td>
+<td>At start-up and every 8 hours, unless you turn it off in Settings › Updates. The Microsoft Store version is updated by the Store</td>
+</tr>
+</tbody>
+</table>
+<p>Each service receives your IP address as part of the connection and handles it under its own privacy policy.</p>
+<h2>Data on your PC</h2>
+<ul>
+<li><strong>Clipboard history</strong> stays on your PC and you can clear it at any time.</li>
+<li><strong>Notifications</strong> are read through the Windows notification listener, with your permission, so they can be shown in the island. They are not stored beyond the recent feed.</li>
+<li><strong>Google sign-in tokens and app credentials</strong> are encrypted with Windows Data Protection (DPAPI) so only your Windows account can read them.</li>
+<li><strong>Copy text (OCR)</strong> runs on your PC with Windows' built-in text recognition. A screenshot area is only sent to Gemini when you turn on smart OCR in Settings › Ask &amp; Translate, or when Windows recognition is unavailable and you have saved a Gemini key.</li>
+<li><strong>AI Agents</strong> monitoring is local. DeskHalo adds hooks to the coding agents you connect, which report to DeskHalo over a private pipe on your PC. A backup of each agent's settings is kept, and disconnecting removes the hooks.</li>
+<li><strong>Your Gemini API key</strong> is encrypted with Windows Data Protection (DPAPI). Ask history stays on your PC.</li>
+<li><strong>Logs</strong> (<code>island.log</code>, <code>crash.log</code>) stay on your PC. They are only shared if you attach them to a support request.</li>
+</ul>
+<h2>Removing your data</h2>
+<p>Uninstalling the GitHub version asks whether to delete your data. Uninstalling the Microsoft Store version deletes it automatically. You can also delete the <code>%APPDATA%\island</code> folder yourself at any time. To revoke Google Calendar access, disconnect in Settings › Connect or at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+<h2>Children</h2>
+<p>DeskHalo is a general-purpose utility and does not knowingly collect information from anyone.</p>
+<h2>Changes</h2>
+<p>Changes to this policy are published on this page with the date above.</p>
+<h2>Contact</h2>
+<p>Questions: see the <a href="https://deskhalo.online/support">support page</a>.</p>
+<footer><a href="/">Home</a><a href="/privacy">Privacy</a><a href="/support">Support</a>© 2026 DeskHalo</footer>
+</div></body></html>

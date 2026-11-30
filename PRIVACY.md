@@ -1,13 +1,13 @@
 # DeskHalo privacy policy
 
-_Last updated: 16 November 2026_
+_Last updated: 30 November 2026_
 
 DeskHalo is a desktop app that runs on your computer. This policy explains what it does with information.
 
 ## The short version
 
 - DeskHalo has **no accounts, analytics, telemetry, ads or tracking**.
-- Your settings, notes, clipboard history, reminders and other data stay on your PC in `%APPDATA%\island`.
+- Your settings, notes, clipboard history, reminders and other data stay on your PC in `%APPDATA%\island` (in the Microsoft Store version, inside the app's own private storage, which Windows removes when you uninstall).
 - DeskHalo only connects to the internet for the features listed below, and only when you use them.
 
 ## Online features
@@ -22,7 +22,7 @@ DeskHalo is a desktop app that runs on your computer. This policy explains what 
 | Currency conversion | [ExchangeRate-API](https://www.exchangerate-api.com) (open.er-api.com) | A request for current exchange rates | When you convert a currency |
 | Speed test | Cloudflare, Hetzner, OVH or Linode public test servers, or a server you add | Test data to measure speed | Only when you start a test |
 | AI agent icons | Google and DuckDuckGo favicon services | The website name of each coding agent DeskHalo detects | Once, when icons are first fetched |
-| Update checks | [GitHub](https://github.com) | A request for `version.json`, and the installer download if you choose to update | At start-up and every 8 hours, unless you turn it off in Settings › Updates |
+| Update checks (GitHub version only) | [GitHub](https://github.com) | A request for `version.json`, and the installer download if you choose to update | At start-up and every 8 hours, unless you turn it off in Settings › Updates. The Microsoft Store version is updated by the Store |
 
 Each service receives your IP address as part of the connection and handles it under its own privacy policy.
 
@@ -38,7 +38,7 @@ Each service receives your IP address as part of the connection and handles it u
 
 ## Removing your data
 
-Uninstalling DeskHalo asks whether to delete your data. You can also delete the `%APPDATA%\island` folder yourself at any time. To revoke Google Calendar access, disconnect in Settings › Connect or at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
+Uninstalling the GitHub version asks whether to delete your data. Uninstalling the Microsoft Store version deletes it automatically. You can also delete the `%APPDATA%\island` folder yourself at any time. To revoke Google Calendar access, disconnect in Settings › Connect or at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
 
 ## Children
 
@@ -46,8 +46,8 @@ DeskHalo is a general-purpose utility and does not knowingly collect information
 
 ## Changes
 
-Changes to this policy are published in this repository with the date above.
+Changes to this policy are published on this page with the date above.
 
 ## Contact
 
-Questions: [open an issue](https://github.com/consoleisrealistic/dynamic-island-for-windows/issues).
+Questions: see the [support page](https://deskhalo.online/support).
