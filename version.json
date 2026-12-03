@@ -1,21 +1,19 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "released": "2026-12-03",
-  "download_url": "https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/download/v1.4.0/IslandSetup.exe",
-  "sha256": "2ef732591d3ee40f561de469c8dedd13e9966d23cfd91c205a54f416d119ad28",
-  "size": 50037464,
-  "release_page": "https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/tag/v1.4.0",
+  "download_url": "https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/download/v1.5.0/IslandSetup.exe",
+  "sha256": "bd0e35f4d40dcf98a635838a0f24262a060950e59b096d79a096dcf3b8b864af",
+  "size": 50065512,
+  "release_page": "https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/tag/v1.5.0",
   "min_windows": "10.0.17763",
   "release_notes": [
-    "Phone link: scan a QR code to control this PC from your phone, with PIN pairing, file transfer both ways, windows, per-app volume, sound output, brightness and night light",
-    "New Timers page: Pomodoro with breaks and focus sounds, timer, stopwatch with laps, countdowns, reminders and water",
-    "Image converter: resize and convert to JPG, PNG, WEBP, PDF or ICO, or squeeze under a size limit, fully offline",
-    "Live page: cricket and football scores, stock and crypto prices, nearby share between PCs",
-    "Camera and microphone in-use dots that only light up while an app is really using them",
-    "Earbuds battery, download progress, voice notes and smart clipboard actions",
-    "Notifications now show each app's real icon",
-    "New notch styles (Classic, Flared, Sharp, Round), pill styles and light styles (Comet, Twin comets, Breathe, Music glow)",
-    "Redesigned file shelf, clipboard, notes, weather and settings, with a description for every setting",
-    "Lighter: less CPU and memory while idle and open"
+    "Wider pages for Weather, Stats, Screen Time, Calendar, Notifications, Agents, Screenshot and Home",
+    "New Control Center: volume, output and input picker, brightness, night light, lock, display off and sleep",
+    "Redesigned Screen Time with today, last 7 days and time per app",
+    "Redesigned Live scores with bigger scores and one-click pin to the island",
+    "Nicer copy and notification pop-ups with a time bar",
+    "Pick your own folder for screenshots",
+    "Album art now shows reliably for every player",
+    "Right-click on the island no longer opens Settings"
   ]
 }
