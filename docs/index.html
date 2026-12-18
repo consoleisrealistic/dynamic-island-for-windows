@@ -221,7 +221,7 @@ footer a:hover{color:var(--ink)}
 <header id="top">
   <div class="glow" style="width:700px;height:500px;left:50%;top:-260px;transform:translateX(-50%);background:#7c3aed;opacity:.35"></div>
   <div class="wrap" style="position:relative">
-    <a class="tag rv" href="#new"><b id="tagv">New</b><span id="tagt">Notes, 24 cursor packs, YouTube Music</span></a>
+    <a class="tag rv" href="#new"><b id="tagv">New in 1.6</b><span id="tagt">Desktop widgets, idle bar, 28 themes, AI limits</span></a>
     <h1 class="rv">The Dynamic Island,<br><span class="grad">made for Windows.</span></h1>
     <p class="sub rv">DeskHalo lives at the top of your screen. It shows what's playing with synced lyrics, answers questions, watches your coding agents, tracks your day and pops up only when something matters.</p>
     <div class="cta rv"><a class="btn p" href="#download" id="cta1"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Download free</a><a class="btn o" href="https://apps.microsoft.com/detail/9N1NRZLGGZ8M?mode=direct" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>Microsoft Store</a><a class="btn o" href="#guide">See every feature</a></div>
@@ -365,7 +365,7 @@ footer a:hover{color:var(--ink)}
         <div class="kv"><span>Released</span><b id="dd">—</b><span>Size</span><b id="ds">—</b><span>Downloads</span><b id="dc">—</b><span>SHA-256</span><code id="dh">—</code></div>
       </div>
       <div class="card rv">
-        <h3>Microsoft Store</h3><p>The easiest way. No security warning, and the Store keeps it updated. Cursor packs are coming to the Store version in a later update.</p>
+        <h3>Microsoft Store</h3><p>The easiest way. No security warning, and the Store keeps it updated. Every feature is included, cursor packs too.</p>
         <div class="cta" style="justify-content:flex-start;margin-top:16px"><a class="btn p" href="https://apps.microsoft.com/detail/9N1NRZLGGZ8M?mode=direct" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>Get it from Microsoft Store</a></div>
         <h3 style="margin-top:26px">One command</h3><p>Open PowerShell and paste this. It checks the download's SHA-256 before installing.</p>
         <div class="cmd"><code id="cmd1">irm https://raw.githubusercontent.com/consoleisrealistic/dynamic-island-for-windows/main/install.ps1 | iex</code><button data-c="cmd1">Copy</button></div>
@@ -501,11 +501,37 @@ $('#stabs').innerHTML=S.map((s,i)=>`<button data-i="${i}">${s[0]}</button>`).joi
 function spick(i){const b=$$('#stabs button')[i];if(b&&$('#stabs').scrollWidth>$('#stabs').clientWidth)$('#stabs').scrollTo({left:b.offsetLeft-$('#stabs').clientWidth/2+b.offsetWidth/2,behavior:'smooth'});$$('#setv img').forEach((m,j)=>m.classList.toggle('on',j===i));$$('#stabs button').forEach((b,j)=>b.classList.toggle('on',j===i))}
 $('#stabs').onclick=e=>{const b=e.target.closest('button');if(b)spick(+b.dataset.i)};spick(0);
 
-const chipsx=['Synced lyrics','Hinglish lyrics','Spotify','YouTube Music','Apple Music','Notes','Reminders','Stopwatch','Colour picker','File shelf','App launcher','Antigravity','Copilot CLI','Custom shortcuts','Linux cursor import','YouTube','Gemini Ask','Translate','Copy text from screen','Claude Code','Codex','Cursor','Gemini CLI','OpenCode','Amp','Clipboard history','Gaming HUD','Real FPS','Focus timer','To-do','Water reminder','Speed test','Google Meet','Zoom','Teams','Weather','Calendar','Screenshots','Notes','Quick maths','Currency rates','Volume','Brightness','USB alerts','Battery','Auto updates','No telemetry'];
+const chipsx=['Desktop widgets','Idle bar','Eye characters','28 themes','GitHub streak','AI usage limits','Quick toggles','Focus hold','Holidays','Look Codes','Phone link','Live scores','Markets','Image converter','Synced lyrics','Hinglish lyrics','Spotify','YouTube Music','Apple Music','Notes','Reminders','Stopwatch','Colour picker','File shelf','App launcher','Antigravity','Copilot CLI','Custom shortcuts','Linux cursor import','YouTube','Gemini Ask','Translate','Copy text from screen','Claude Code','Codex','Cursor','Gemini CLI','OpenCode','Amp','Clipboard history','Gaming HUD','Real FPS','Focus timer','To-do','Water reminder','Speed test','Google Meet','Zoom','Teams','Weather','Calendar','Screenshots','Notes','Quick maths','Currency rates','Volume','Brightness','USB alerts','Battery','Auto updates','No telemetry'];
 $('#mq').innerHTML=[...chipsx,...chipsx].map(c=>`<span>${c}</span>`).join('');
 
 
 const GD=[
+['New in 1.6','▦','Desktop widgets','30+ widgets for your desktop: clocks, weather, music, system, calendar, screen time, battery, drives, network, sticky notes, tasks, tickers, countdowns, progress and moon phases. Pin any island page to the desktop as well.','Settings › Desktop widgets'],
+['New in 1.6','◧','Idle bar','Pick what the closed island shows on the left, centre and right: clock, date, weather, battery, CPU, RAM, network, ping, FPS, tasks, music, timer, GitHub streak, AI limits or rotating info, always or only on hover.','Settings › Idle bar'],
+['New in 1.6','◕','Eye characters','Ten characters whose eyes follow your pointer and blink.','Settings › Idle bar'],
+['New in 1.6','◐','28 themes','A live gallery with solid and glass themes, notch and pill shapes, and new glow styles.','Settings › Appearance'],
+['New in 1.6','✥','Any edge, anywhere','Put the island on the top, bottom, left or right edge, or drag it anywhere. On the sides it shrinks into a small circle when idle.','Settings › Appearance'],
+['New in 1.6','⌂','Your Home and tabs','Build Home from widgets, app shortcuts, now playing, quick controls and volume, and reorder the island’s tabs.','Settings › Home layout'],
+['New in 1.6','⎇','GitHub','Search repositories, see pull requests, issues, Actions runs, releases and commits, plus your contribution heatmap, streak, notifications and assigned work.','GitHub tab'],
+['New in 1.6','◔','AI usage limits','5-hour and weekly limits for Claude Code and Codex, with a warning at 50, 75, 90 and 100%. Read on your PC only.','Settings › AI Agents'],
+['New in 1.6','⏸','Focus hold','While you game or watch full screen, alerts wait and come back as one summary. Calls, timers and reminders still show.','Settings › Notifications'],
+['New in 1.6','☼','Holidays','Public holidays on the Calendar for your country, and the next one at a glance.','Settings › Widgets'],
+['New in 1.6','⇆','Quick toggles','Wi-Fi, Bluetooth, hotspot, airplane mode, dark mode and microphone mute in the Control Center.','Controls tab'],
+['New in 1.6','♫','Music pill your way','Show lyrics, the song title and artist, or just the cover while music plays.','Settings › Widgets'],
+['New in 1.6','♪','UI sounds','Soft sounds for opening, closing and pop-ups, with Classic, Soft, Bright and Silent tones.','Settings › Notifications'],
+['New in 1.6','⇪','Backup and Look Codes','Back up and restore every setting, and share your look with a short code.','Settings › General'],
+['New in 1.6','⌨','Shortcut recorder','Press any key combination to set a shortcut, with warnings for duplicates.','Settings › Shortcuts'],
+['New in 1.6','✧','Smooth everywhere','Tabs glide, buttons press in, rows fade and Settings slides between sections. Settings opens instantly and remembers where you were.','Settings › General'],
+['New in 1.6','⚙','Links for your scripts','Your own scripts and bots can show a pop-up or open a page with deskhalo:// links. Off until you turn it on.','Settings › General'],
+['Phone and Live','▯','Phone link','Scan a QR code and your phone becomes a remote: files both ways, media, volume, brightness, windows, per-app volume, push to phone and a music sleep timer. Stays on your Wi-Fi, with a PIN the first time.','Phone tab'],
+['Phone and Live','⚽','Live scores','Cricket and football scores with one-click pin to the island.','Live tab'],
+['Phone and Live','↗','Markets','Stock and crypto prices with alerts when they move.','Live tab'],
+['Phone and Live','●','Privacy dots','A dot when an app uses your camera or microphone.','Settings › Live'],
+['Phone and Live','🎧','Earbuds battery','Battery levels pop up when your earbuds connect.','Settings › Live'],
+['Phone and Live','⇄','Nearby share','Send files to another PC running DeskHalo on the same network. Off until you turn it on.','Settings › Live'],
+['Productivity','⏱','Timers hub','Pomodoro with breaks and focus sounds, timers, stopwatch laps, countdowns, reminders, tasks and water in one place.','Timers tab'],
+['Productivity','✍','Summarize and Rewrite','Summarize text, webpages and PDFs, and rewrite selected text in 13 styles.','Ask tab'],
+['Productivity','▣','Image converter','Resize and convert photos to JPG, PNG, WEBP, PDF or ICO, or squeeze them under a size limit, fully offline.','Converter tab'],
 ['Pill','●','Always-on pill','A slim pill at the top of the screen with the time and date. It stays tiny until something happens, then grows to show it.','Settings › Appearance'],
 ['Pill','↕','Hover to open','Point at the pill (or scroll down on it) to open the full panel with tabs for every tool. It closes when the pointer leaves, after the delay you set.','Settings › General'],
 ['Pill','ℹ','Rolling info','Date, day, weather, CPU and memory slide through next to the clock while nothing else is going on.','Settings › Widgets'],

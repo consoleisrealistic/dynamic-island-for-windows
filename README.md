@@ -21,8 +21,40 @@ Music, AI answers, notifications, timers, clipboard and live stats, right at the
 
 ---
 
+## What's new in 1.6.0
+
+- Desktop widgets: 30+ designs for clocks, weather, music, system, calendar, screen time, battery, drives, network, sticky notes, tasks, tickers, countdowns, progress and moon phases, and you can pin any island page to your desktop
+- Page names on the island switcher, with smooth motion everywhere: tabs glide, buttons press in, rows and pickers fade, and Settings sections slide in
+- Idle bar: choose what sits on the left, centre and right of the closed island (clock, date, weather, battery, CPU, RAM, network, ping, FPS, tasks, music, timer, GitHub streak, AI limits or rotating info), shown always or only on hover
+- 10 eye characters that follow your pointer and blink
+- 28 themes with a live preview gallery, including solid and glass themes, new notch and pill styles and 6 new glow styles
+- Place the island on the top, bottom, left or right edge, or drag it anywhere; on the sides it shrinks into a small circle when idle
+- Customise Home with your own widgets, app shortcuts, now playing, quick controls and volume, and reorder the island's tabs
+- New GitHub page: search repos and see pull requests, issues, Actions runs, releases and commits, plus your contribution heatmap, streak, notifications and assigned work
+- AI usage limits for Claude Code and Codex: 5-hour and weekly meters, a warning at 50, 75, 90 and 100%, and an idle bar slot
+- Alerts wait while you game or watch something full screen (optionally while music plays) and come back as one summary; calls, timers and reminders still show
+- Public holidays on the Calendar, with the next holiday shown and your own country choice
+- Num Lock and keyboard language pop-ups
+- Quick toggles in the Control Center: Wi-Fi, Bluetooth, hotspot, airplane mode, dark mode and microphone mute
+- The music pill can show lyrics, the song title and artist, or just the cover
+- UI sounds with Classic, Soft, Bright and Silent tones, and a test pop-up in Notifications
+- Back up and restore all your settings, and share your look with a Look Code
+- Rebuilt Shortcuts page: record any key combination, with duplicate warnings, Esc to cancel and Backspace to reset
+- Focus sessions can block the apps you pick
+- Pick apps from a searchable list of everything in your Start menu
+- Settings opens instantly, remembers where you were, and minimises and restores with smooth window motion
+- A launch greeting, and opening DeskHalo again brings back the running island
+- deskhalo:// links let your own scripts and bots show pop-ups or open a page (off until you turn it on in Settings)
+- Notes, sticky notes and tasks no longer lose text you were still typing, and Tasks keeps its scroll position
+- Lyrics never show for the wrong song, and copied images no longer fill up your temp folder
+- Safer phone link and nearby share: files are checked before they are saved, and two photos with the same name are both kept
+- Many smaller fixes for settings, multi-monitor setups, the speed test and the clipboard
+
+Earlier versions: [release notes](https://github.com/consoleisrealistic/dynamic-island-for-windows/releases).
+
 ## Contents
 
+- [What's new in 1.6.0](#whats-new-in-160)
 - [Features](#features)
 - [Screenshots](#screenshots)
 - [System requirements](#system-requirements)
@@ -45,7 +77,7 @@ Music, AI answers, notifications, timers, clipboard and live stats, right at the
 | **Quick maths and currency** | Type sums, percentages or "500 usd to inr" and get the answer instantly. Understands k, lakh and crore. |
 | **AI Agents** | Watch Claude Code, Codex, Cursor, Gemini CLI and other coding agents work, see what they change and approve their permission requests right from the island. |
 | **To-do, water and speed test** | A to-do list, a water reminder, an internet speed test and screenshots with a built-in editor. |
-| **Ambient mode** | **Ctrl + Alt + F** turns the screen into full-screen lyrics in four styles. |
+| **Ambient mode** | **Ctrl + Alt + F** turns the screen into full-screen lyrics with 12 styles, 3D album art and an animated edge light. |
 | **Stays off your tabs** | Choose what happens when the island covers browser tabs: shrink to a slim line, move to a corner, keep a strip free at the top, or turn see-through when you reach for a tab. |
 | **Hover to open** | The pill expands into a control centre when you glide over it and tucks away when you leave. |
 | **Smart pop-ups** | Volume, brightness, track changes, USB devices, battery and network events slide in and out. |
@@ -62,6 +94,28 @@ Music, AI answers, notifications, timers, clipboard and live stats, right at the
 | **Glow** | An animated edge light that reacts to music. Wave, breathe, steady or colour cycle, in your colours. |
 | **Lightweight** | About 0.2% CPU and 80 MB of RAM while idle on a typical laptop. |
 | **Built-in updates** | Checks for new versions and installs them safely, or leaves it to the Store or WinGet when that is how you installed. |
+| **Desktop widgets** | 30+ widget designs for your desktop: clocks, weather, music, system, calendar, screen time, battery, drives, network, sticky notes, tasks, tickers, countdowns, progress and moon phases. Pin any island page to the desktop too. |
+| **Idle bar** | Choose what the closed island shows on the left, centre and right: clock, date, weather, battery, CPU, RAM, network, ping, FPS, tasks, music, timer, GitHub streak, AI limits or rotating info, always or only on hover. |
+| **Eye characters** | Ten characters whose eyes follow your pointer and blink. |
+| **Themes and styles** | 28 themes with a live preview gallery, solid and glass looks, notch and pill shapes, and glow light styles like Comet, Twin comets, Breathe and Music. |
+| **Place it anywhere** | Top, bottom, left or right edge, or drag it anywhere. On the sides it shrinks into a small circle when idle. |
+| **Your Home, your tabs** | Build Home from widgets, app shortcuts, now playing, quick controls and volume, and reorder the island's tabs. |
+| **Phone link** | Scan a QR code and your phone becomes a remote: send files both ways, control media, volume, brightness, windows and per-app volume, push text to the phone and set a music sleep timer. It stays on your Wi-Fi and asks for a PIN the first time. |
+| **Control Center and quick toggles** | Volume, output and input pickers, brightness, night light, lock, display off and sleep, plus Wi-Fi, Bluetooth, hotspot, airplane mode, dark mode and microphone mute. |
+| **Live** | Cricket and football scores, stock and crypto prices, camera and microphone in-use dots, earbuds battery, download progress and nearby share between PCs. |
+| **Timers hub** | Pomodoro with breaks and focus sounds, timers, a stopwatch with laps, countdowns, reminders, tasks and water tracking in one place. Focus sessions can block the apps you pick. |
+| **Summarize and Rewrite** | Summarize any text, webpage or PDF, and rewrite selected text in 13 styles with Gemini. |
+| **Image converter** | Resize photos and turn them into JPG, PNG, WEBP, PDF or ICO, or squeeze them under a size limit, fully offline. |
+| **GitHub** | Search repositories and see pull requests, issues, Actions runs, releases and commits, plus your contribution heatmap, streak, notifications and assigned work. |
+| **AI usage limits** | 5-hour and weekly limits for Claude Code and Codex, with a warning at 50, 75, 90 and 100%. Read on your PC only. |
+| **Focus hold** | While you game or watch something full screen (or, if you like, while music plays), alerts wait and come back as one summary. Calls, timers and reminders still show. |
+| **Holidays** | Public holidays on the Calendar for your country, with the next one shown. |
+| **Music pill** | Show lyrics, the song title and artist, or just the cover while music plays. |
+| **Sounds** | Soft UI sounds with Classic, Soft, Bright or Silent notification tones. |
+| **Backup and Look Codes** | Back up and restore every setting, and share your look with a short Look Code. |
+| **Cursor packs** | 24 original pointer packs, or import your own Windows or Linux pack. Your pointers come back when you close DeskHalo or press Restore. |
+| **Screen Time** | Every minute of your day by app and by hour, kept on your PC. |
+| **Links for your scripts** | Your own scripts and bots can show a pop-up or open a page with `deskhalo://` links or `DeskHalo --peek "text"`. Off until you turn it on in Settings. |
 
 ## Screenshots
 
@@ -121,9 +175,13 @@ The script checks your Windows version, downloads the latest official installer 
 
 Download **Island-portable.zip** from the [latest release](https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/latest), extract it anywhere and run `Island.exe`. The portable copy tells you about new versions but does not install them.
 
-### Microsoft Store and WinGet
+### Microsoft Store
 
-DeskHalo is not on the Microsoft Store or in WinGet yet. This section will list the Store link and the `winget install` command once they are published.
+Get DeskHalo from the **[Microsoft Store](https://apps.microsoft.com/detail/9N1NRZLGGZ8M)**. There is no security warning, and the Store keeps it up to date. The Store version has every feature, cursor packs included.
+
+### WinGet
+
+DeskHalo is not in WinGet yet. This section will list the `winget install` command once it is published.
 
 ## Update
 
@@ -134,7 +192,7 @@ DeskHalo checks for updates at start-up and every 8 hours (you can turn this off
 | DeskHalo installer or the PowerShell command | **Download and install** in Settings › Updates. DeskHalo downloads the official installer, verifies it, updates itself and restarts. Your settings are kept. |
 | Portable zip | Settings › Updates opens the new release; download and replace the folder. |
 | WinGet (when available) | `winget upgrade --id consoleisrealistic.Island -e` |
-| Microsoft Store (when available) | The Store updates DeskHalo automatically. |
+| Microsoft Store | The Store updates DeskHalo automatically. |
 
 ## Uninstall
 
@@ -193,6 +251,12 @@ DeskHalo runs on your PC and sends **no analytics or telemetry**. It only goes o
 | Speed test | Cloudflare, Hetzner, OVH or Linode test servers | Test data only, when you start a test |
 | Agent icons | Google or DuckDuckGo favicon services | The website of each coding agent you connect |
 | Update checks | github.com | A request for `version.json` |
+| Live scores | ESPN | A request for the matches you follow |
+| Markets | Yahoo Finance and Binance | The symbols you add |
+| Hinglish lyrics and some translations | Google Translate | The lyric line or text being converted |
+| Album art (optional) | Apple iTunes and Deezer | Song title and artist, to find a sharper cover |
+| GitHub page (optional) | api.github.com | Your searches, and with your own token (encrypted with Windows DPAPI) your activity and notifications |
+| Phone link and nearby share | Your own Wi-Fi only | Files and actions you send between your own devices |
 
 Full details: [PRIVACY.md](PRIVACY.md).
 

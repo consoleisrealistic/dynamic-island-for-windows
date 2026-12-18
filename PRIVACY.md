@@ -22,6 +22,11 @@ DeskHalo is a desktop app that runs on your computer. This policy explains what 
 | Currency conversion | [ExchangeRate-API](https://www.exchangerate-api.com) (open.er-api.com) | A request for current exchange rates | When you convert a currency |
 | Speed test | Cloudflare, Hetzner, OVH or Linode public test servers, or a server you add | Test data to measure speed | Only when you start a test |
 | AI agent icons | Google and DuckDuckGo favicon services | The website name of each coding agent DeskHalo detects | Once, when icons are first fetched |
+| Live scores | ESPN | A request for current cricket and football matches | When the Live page or a pinned score is showing, and live scores are on |
+| Markets | Yahoo Finance and Binance | The stock and crypto symbols you add | When the ticker is on |
+| Hinglish lyrics | Google Translate | The lyric lines being shown in English letters | Only when Hinglish lyrics are turned on |
+| Sharper album art | Apple iTunes Search and Deezer | Song title and artist | When a new song starts and HD covers are on |
+| GitHub page | GitHub API | Your repository searches, and with your own token (encrypted with DPAPI) your activity, notifications and assigned work | Only when you open the GitHub page or add its streak to the idle bar |
 | Update checks (GitHub version only) | [GitHub](https://github.com) | A request for `version.json`, and the installer download if you choose to update | At start-up and every 8 hours, unless you turn it off in Settings › Updates. The Microsoft Store version is updated by the Store |
 
 Each service receives your IP address as part of the connection and handles it under its own privacy policy.
@@ -34,6 +39,9 @@ Each service receives your IP address as part of the connection and handles it u
 - **Copy text (OCR)** runs on your PC with Windows' built-in text recognition. A screenshot area is only sent to Gemini when you turn on smart OCR in Settings › Ask & Translate, or when Windows recognition is unavailable and you have saved a Gemini key.
 - **AI Agents** monitoring is local. DeskHalo adds hooks to the coding agents you connect, which report to DeskHalo over a private pipe on your PC. A backup of each agent's settings is kept, and disconnecting removes the hooks.
 - **Your Gemini API key** is encrypted with Windows Data Protection (DPAPI). Ask history stays on your PC.
+- **Phone link and nearby share** work only on your own Wi-Fi. Files and actions go straight between your devices and are not sent to any server. Your phone asks for a PIN the first time.
+- **AI usage limits** for Claude Code and Codex are read on your PC: from Claude Code's status line (only after you connect it) and from Codex's own session logs. Nothing is uploaded.
+- **Public holidays** come from a list built into DeskHalo; no request is made.
 - **Logs** (`island.log`, `crash.log`) stay on your PC. They are only shared if you attach them to a support request.
 
 ## Removing your data
